@@ -1,21 +1,25 @@
 import type { Metadata } from "next";
-import { Inter, Space_Grotesk } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
-const inter = Inter({
-  subsets: ["latin"],
+const inter = localFont({
+  src: "./fonts/inter.woff2",
+  weight: "100 900",
   variable: "--font-body",
   display: "swap",
+  preload: false,
 });
 
-const spaceGrotesk = Space_Grotesk({
-  subsets: ["latin"],
+const spaceGrotesk = localFont({
+  src: "./fonts/spacegrotesk.woff2",
+  weight: "300 700",
   variable: "--font-heading",
   display: "swap",
+  preload: false,
 });
 export const metadata: Metadata = {
-  title: "Ali Wajdan",
-  description: "Welcome to Ali Wajdan's Portfolio",
+  title: "Ali Wajdan | Shopify & Web Developer",
+  description: "Ali Wajdan builds Shopify stores, custom websites, and web applications.",
 };
 
 export default function RootLayout({

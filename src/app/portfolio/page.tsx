@@ -1,4 +1,5 @@
 "use client"
+import "../legacy-utilities.css";
 import React, { useState, useEffect, useRef } from 'react';
 import { ArrowLeft, Sparkles, Code2, Layout, Monitor, Cpu, ExternalLink, TrendingUp, Users, Award } from 'lucide-react';
 

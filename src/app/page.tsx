@@ -1,30 +1,38 @@
-import Navbar from '@/components/Navbar';
-import Hero from '@/components/hero';
-import About from '@/components/about';
-import Projects from '@/components/projects';
-import Contact from '@/components/contact';
-import Services from '@/components/services';
-import Testimonials from '@/components/Testimonials';
-import Process from '@/components/Process';
-import FAQ from '@/components/FAQ';
-import CTA from '@/components/CTA';
-import Footer from '@/components/Footer';
+import localFont from "next/font/local";
+import Hero from "@/components/hero";
+import About from "@/components/about";
+import Services, { ServicesStrip } from "@/components/services";
+import Projects from "@/components/projects";
+import Process from "@/components/Process";
+import Tools from "@/components/Tools";
+import FAQ from "@/components/FAQ";
+import Footer, { Closing } from "@/components/Footer";
+import PortfolioMotion from "@/components/PortfolioMotion";
+import "./portfolio-home.css";
+
+const anton = localFont({ src: "./fonts/anton.woff2", weight: "400", variable: "--portfolio-display" });
+const instrumentSans = localFont({
+  src: "./fonts/instrumentsans.woff2",
+  weight: "400 700",
+  variable: "--portfolio-body",
+});
 
 export default function Home() {
   return (
-    <div className="site-shell">
-      <div className="pointer-events-none fixed inset-x-0 top-0 z-40 h-px bg-gradient-to-r from-transparent via-cyan-300/50 to-transparent" />
-      <Navbar />
+    <div id="portfolio-home" className={`portfolio-home ${anton.variable} ${instrumentSans.variable}`}>
       <Hero />
-      <About />
-      <Services />
-      <Projects />
-      <Process />
-      <Testimonials />
-      <FAQ />
-      <CTA />
-      <Contact />
+      <ServicesStrip />
+      <main>
+        <About />
+        <Services />
+        <Projects />
+        <Process />
+        <Tools />
+        <FAQ />
+        <Closing />
+      </main>
       <Footer />
+      <PortfolioMotion />
     </div>
   );
 }

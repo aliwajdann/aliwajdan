@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" fill="none">
+  <defs>
+    <linearGradient id="wire" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="800" y2="800">
+      <stop stop-color="#FF5A1F" />
+      <stop offset=".5" stop-color="#B9A6FF" />
+      <stop offset="1" stop-color="#35E0C2" />
+    </linearGradient>
+  </defs>
+  <g stroke="url(#wire)" stroke-width="1.5">
+    <ellipse cx="400" cy="400" rx="380" ry="135" transform="rotate(0 400 400)" />
+    <ellipse cx="400" cy="400" rx="380" ry="135" transform="rotate(4.5 400 400)" />
+    <ellipse cx="400" cy="400" rx="380" ry="135" transform="rotate(9 400 400)" />
+    <ellipse cx="400" cy="400" rx="380" ry="135" transform="rotate(13.5 400 400)" />
+    <ellipse cx="400" cy="400" rx="380" ry="135" transform="rotate(18 400 400)" />
+    <ellipse cx="400" cy="400" rx="380" ry="135" transform="rotate(22.5 400 400)" />
+    <ellipse cx="400" cy="400" rx="380" ry="135" transform="rotate(27 400 400)" />
+    <ellipse cx="400" cy="400" rx="380" ry="135" transform="rotate(31.5 400 400)" />
+    <ellipse cx="400" cy="400" rx="380" ry="135" transform="rotate(36 400 400)" />
+    <ellipse cx="400" cy="400" rx="380" ry="135" transform="rotate(40.5 400 400)" />
+    <ellipse cx="400" cy="400" rx="380" ry="135" transform="rotate(45 400 400)" />
+    <ellipse cx="400" cy="400" rx="380" ry="135" transform="rotate(49.5 400 400)" />
+    <ellipse cx="400" cy="400" rx="380" ry="135" transform="rotate(54 400 400)" />
+    <ellipse cx="400" cy="400" rx="380" ry="135" transform="rotate(58.5 400 400)" />
+    <ellipse cx="400" cy="400" rx="380" ry="135" transform="rotate(63 400 400)" />
+    <ellipse cx="400" cy="400" rx="380" ry="135" transform="rotate(67.5 400 400)" />
+    <ellipse cx="400" cy="400" rx="380" ry="135" transform="rotate(72 400 400)" />
+    <ellipse cx="400" cy="400" rx="380" ry="135" transform="rotate(76.5 400 400)" />
+    <ellipse cx="400" cy="400" rx="380" ry="135" transform="rotate(81 400 400)" />
+    <ellipse cx="400" cy="400" rx="380" ry="135" transform="rotate(85.5 400 400)" />
+    <ellipse cx="400" cy="400" rx="380" ry="135" transform="rotate(90 400 400)" />
+    <ellipse cx="400" cy="400" rx="380" ry="135" transform="rotate(94.5 400 400)" />
+    <ellipse cx="400" cy="400" rx="380" ry="135" transform="rotate(99 400 400)" />
+    <ellipse cx="400" cy="400" rx="380" ry="135" transform="rotate(103.5 400 400)" />
+    <ellipse cx="400" cy="400" rx="380" ry="135" transform="rotate(108 400 400)" />
+    <ellipse cx="400" cy="400" rx="380" ry="135" transform="rotate(112.5 400 400)" />
+    <ellipse cx="400" cy="400" rx="380" ry="135" transform="rotate(117 400 400)" />
+    <ellipse cx="400" cy="400" rx="380" ry="135" transform="rotate(121.5 400 400)" />
+    <ellipse cx="400" cy="400" rx="380" ry="135" transform="rotate(126 400 400)" />
+    <ellipse cx="400" cy="400" rx="380" ry="135" transform="rotate(130.5 400 400)" />
+    <ellipse cx="400" cy="400" rx="380" ry="135" transform="rotate(135 400 400)" />
+    <ellipse cx="400" cy="400" rx="380" ry="135" transform="rotate(139.5 400 400)" />
+    <ellipse cx="400" cy="400" rx="380" ry="135" transform="rotate(144 400 400)" />
+    <ellipse cx="400" cy="400" rx="380" ry="135" transform="rotate(148.5 400 400)" />
+    <ellipse cx="400" cy="400" rx="380" ry="135" transform="rotate(153 400 400)" />
+    <ellipse cx="400" cy="400" rx="380" ry="135" transform="rotate(157.5 400 400)" />
+    <ellipse cx="400" cy="400" rx="380" ry="135" transform="rotate(162 400 400)" />
+    <ellipse cx="400" cy="400" rx="380" ry="135" transform="rotate(166.5 400 400)" />
+    <ellipse cx="400" cy="400" rx="380" ry="135" transform="rotate(171 400 400)" />
+    <ellipse cx="400" cy="400" rx="380" ry="135" transform="rotate(175.5 400 400)" />
+  </g>
+</svg>
