@@ -10,6 +10,7 @@ import Footer, { Closing } from "@/components/Footer";
 import PortfolioMotion from "@/components/PortfolioMotion";
 import "./portfolio-home.css";
 
+
 const anton = localFont({ src: "./fonts/anton.woff2", weight: "400", variable: "--portfolio-display" });
 const instrumentSans = localFont({
   src: "./fonts/instrumentsans.woff2",

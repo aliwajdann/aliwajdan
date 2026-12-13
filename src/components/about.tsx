@@ -1,6 +1,8 @@
-import Image, { type StaticImageData } from "next/image";
+import Image from "next/image";
+import portrait from "@/app/portrait.png";
 
-export default function About({ portrait }: { portrait?: StaticImageData }) {
+
+export default function About() {
   return (
     <section className="portfolio-about" aria-labelledby="about-title">
       <div className="about-copy">
