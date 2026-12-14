@@ -36,6 +36,7 @@ body:has(.portfolio-home) {
 }
 
 .portfolio-home a:focus-visible,
+.portfolio-nav-contact summary:focus-visible,
 .portfolio-faq-trigger:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 5px;
@@ -78,6 +79,41 @@ body:has(.portfolio-home) {
   min-height: 44px;
 }
 
+.portfolio-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.portfolio-nav-contact {
+  position: relative;
+}
+
+.portfolio-nav-contact summary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.portfolio-nav-contact summary::-webkit-details-marker {
+  display: none;
+}
+
+.portfolio-nav-contact-links {
+  position: absolute;
+  z-index: 1;
+  inset-inline-end: 0;
+  display: grid;
+  padding: 8px 16px;
+  border: 1px solid currentColor;
+  background: var(--ink);
+  white-space: nowrap;
+}
+
 .portfolio-wordmark {
   font-size: 24px;
   font-weight: 700;
@@ -101,6 +137,13 @@ body:has(.portfolio-home) {
   max-width: 28em;
   font-size: clamp(18px, 3vw, 24px);
   line-height: 1.5;
+}
+
+.portfolio-hero-intro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 16px;
 }
 
 .hero-ring {
@@ -597,6 +640,12 @@ body:has(.portfolio-home) {
   line-height: .92;
 }
 
+.portfolio-footer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
 .portfolio-button {
   display: inline-flex;
   align-items: center;
@@ -611,6 +660,15 @@ body:has(.portfolio-home) {
 
 .portfolio-home .portfolio-button:focus-visible {
   outline-color: var(--ink);
+}
+
+.portfolio-hero .portfolio-button {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.portfolio-home .portfolio-hero .portfolio-button:focus-visible {
+  outline-color: var(--paper);
 }
 
 @media (min-width: 768px) and (hover: hover) and (pointer: fine) {

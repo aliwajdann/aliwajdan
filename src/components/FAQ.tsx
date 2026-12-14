@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
-import { projects, type ProjectId } from "@/app/lib/projects";
+import { projects, type ProjectId } from "@/app/lib/projects.mjs";
 
 function ProjectSite({ id }: { id: ProjectId }) {
   const project = projects.find((entry) => entry.id === id);

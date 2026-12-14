@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint src",
-    "typecheck": "next typegen && tsc --noEmit"
+    "typecheck": "next typegen && tsc --noEmit",
+    "capture": "node scripts/capture-projects.mjs"
   },
   "dependencies": {
     "clsx": "^2.1.1",
@@ -30,6 +31,8 @@
     "@types/three": "^0.181.0",
     "eslint": "^9",
     "eslint-config-next": "15.3.2",
+    "playwright": "^1.66.0",
+    "sharp": "0.34.5",
     "tailwindcss": "^4",
     "typescript": "^5"
   }
