@@ -30,7 +30,7 @@ const projects: {
 
 function StorePlaceholder({ title }: { title: string }) {
   return (
-    <div className="store-placeholder" aria-hidden="true">
+    <div className="store-placeholder card-motion-image" aria-hidden="true">
       <div className="store-navigation"><span>{title}</span><span>Shop</span></div>
       <div className="store-banner">{title}</div>
       <div className="store-products"><span /><span /><span /></div>
@@ -40,7 +40,7 @@ function StorePlaceholder({ title }: { title: string }) {
 
 function DashboardPlaceholder() {
   return (
-    <div className="dashboard-placeholder" aria-hidden="true">
+    <div className="dashboard-placeholder card-motion-image" aria-hidden="true">
       <div className="dashboard-sidebar">SellTrack</div>
       <div className="dashboard-content">
         <div className="dashboard-summary"><span /><span /><span /></div>
@@ -62,13 +62,15 @@ export default function Projects() {
           <h2 id={`${id}-title`}>{title}</h2>
           <div className="project-layout">
             <p>{copy}</p>
-            <div className="project-preview">
-              <div className="preview-toolbar" aria-hidden="true"><span /><span /><span /></div>
-              {screenshot ? (
-                <div className="project-screenshot">
-                  <Image src={screenshot} alt={`${title} screenshot`} fill sizes="(max-width: 959px) 90vw, calc(45vw + 88px)" />
-                </div>
-              ) : id === "selltrack" ? <DashboardPlaceholder /> : <StorePlaceholder title={title} />}
+            <div className="project-preview card-motion card-shadow">
+              <div className="project-frame">
+                <div className="preview-toolbar" aria-hidden="true"><span /><span /><span /></div>
+                {screenshot ? (
+                  <div className="project-screenshot">
+                    <Image src={screenshot} alt={`${title} screenshot`} className="card-motion-image" fill sizes="(max-width: 959px) 90vw, calc(45vw + 88px)" />
+                  </div>
+                ) : id === "selltrack" ? <DashboardPlaceholder /> : <StorePlaceholder title={title} />}
+              </div>
             </div>
           </div>
         </section>

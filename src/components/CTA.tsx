@@ -22,14 +22,14 @@ export default function CTA() {
         <div className="mt-12 flex flex-col items-center justify-center gap-4 sm:flex-row">
           <a
             href="#contact"
-            className="inline-flex min-h-14 items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-cyan-400 to-sky-500 px-8 py-4 text-base font-bold text-slate-950 shadow-[0_0_30px_rgba(56,189,248,0.3)] transition duration-200 hover:scale-105 hover:shadow-[0_0_40px_rgba(56,189,248,0.4)] active:scale-95"
+            className="cta-card-action card-motion card-shadow inline-flex min-h-14 items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-cyan-400 to-sky-500 px-8 py-4 text-base font-bold text-slate-950"
           >
             Get a Free Consultation
-            <ArrowUpRight size={20} />
+            <ArrowUpRight size={20} className="card-motion-icon" />
           </a>
           <a
             href="#projects"
-            className="inline-flex min-h-14 items-center justify-center gap-2 rounded-2xl border border-white/10 bg-white/5 px-8 py-4 text-base font-bold text-white backdrop-blur-md transition duration-200 hover:bg-white/10 active:scale-95"
+            className="cta-card-action card-motion card-motion-tint-only card-tint inline-flex min-h-14 items-center justify-center gap-2 rounded-2xl border border-white/10 bg-white/5 px-8 py-4 text-base font-bold text-white backdrop-blur-md"
           >
             View Our Work
           </a>

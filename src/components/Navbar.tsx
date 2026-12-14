@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Code2, Menu, Send, X } from "lucide-react";
@@ -21,6 +21,7 @@ const navLinks = [
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const menuId = useId();
   const navRef = useRef<HTMLElement>(null);
   const progressRef = useRef<HTMLDivElement>(null);
 
@@ -98,7 +99,7 @@ const Navbar = () => {
           <div className="hidden lg:block">
             <Link
               href="#contact"
-              className="inline-flex min-h-11 items-center gap-2 rounded-2xl border border-cyan-300/20 bg-gradient-to-r from-cyan-300/95 to-sky-400 px-5 py-2.5 text-sm font-semibold text-slate-950 shadow-[0_0_28px_rgba(56,189,248,0.24)] transition duration-200 hover:scale-[1.02] hover:shadow-[0_0_36px_rgba(56,189,248,0.35)] active:scale-[0.98]"
+              className="nav-card-action card-motion card-shadow inline-flex min-h-11 items-center gap-2 rounded-2xl border border-cyan-300/20 bg-gradient-to-r from-cyan-300/95 to-sky-400 px-5 py-2.5 text-sm font-semibold text-slate-950"
             >
               Free Consultation
               <Send size={15} />
@@ -106,38 +107,46 @@ const Navbar = () => {
           </div>
 
           <button
-            className="inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.04] text-slate-200 transition duration-200 active:scale-[0.96] lg:hidden"
+            type="button"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.04] text-slate-200 focus-visible:outline-2 focus-visible:outline-offset-2 lg:hidden"
             onClick={() => setIsOpen((value) => !value)}
             aria-label="Toggle navigation"
+            aria-expanded={isOpen}
+            aria-controls={menuId}
           >
-            {isOpen ? <X size={20} /> : <Menu size={20} />}
+            <span className="accordion-menu-icon" aria-hidden="true">
+              <Menu size={20} className="accordion-icon" />
+              <X size={20} className="accordion-icon" />
+            </span>
           </button>
         </div>
 
-        {isOpen && (
-          <div className="mx-auto mt-3 w-full max-w-7xl rounded-[1.5rem] border border-white/10 bg-slate-950/95 p-3.5 shadow-[0_16px_50px_rgba(2,6,23,0.35)] lg:hidden">
-            <div className="flex flex-col gap-2">
-              {navLinks.map((link) => (
+        <div className="lg:hidden">
+          <div id={menuId} className="accordion-panel" data-open={isOpen || undefined} aria-hidden={!isOpen} inert={!isOpen}>
+            <div className="accordion-content">
+              <div className="mx-auto mt-3 flex w-full max-w-7xl flex-col gap-2 rounded-[1.5rem] border border-white/10 bg-slate-950/95 p-3.5 shadow-[0_16px_50px_rgba(2,6,23,0.35)]">
+                {navLinks.map((link) => (
+                  <Link
+                    key={link.name}
+                    href={link.href}
+                    onClick={() => setIsOpen(false)}
+                    className="rounded-2xl px-4 py-3 text-sm font-medium text-slate-200 transition duration-200 hover:bg-white/[0.04] active:scale-[0.98]"
+                  >
+                    {link.name}
+                  </Link>
+                ))}
                 <Link
-                  key={link.name}
-                  href={link.href}
+                  href="#contact"
                   onClick={() => setIsOpen(false)}
-                  className="rounded-2xl px-4 py-3 text-sm font-medium text-slate-200 transition duration-200 hover:bg-white/[0.04] active:scale-[0.98]"
+                  className="mt-2 inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-cyan-300 to-sky-400 px-5 py-3 text-sm font-semibold text-slate-950 active:scale-[0.98]"
                 >
-                  {link.name}
+                  Free Consultation
+                  <Send size={15} />
                 </Link>
-              ))}
-              <Link
-                href="#contact"
-                onClick={() => setIsOpen(false)}
-                className="mt-2 inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-cyan-300 to-sky-400 px-5 py-3 text-sm font-semibold text-slate-950 active:scale-[0.98]"
-              >
-                Free Consultation
-                <Send size={15} />
-              </Link>
+              </div>
             </div>
           </div>
-        )}
+        </div>
       </nav>
 
       <style jsx>{`

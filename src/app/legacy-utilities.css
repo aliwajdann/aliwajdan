@@ -7,3 +7,38 @@
     }
   }
 }
+
+.case-portfolio {
+  --case-accent: var(--color-pink-500);
+  --case-glow: 0 0 30px rgba(236, 72, 153, .4);
+}
+
+.case-velano {
+  --case-accent: var(--color-purple-500);
+  --case-glow: 0 0 30px rgba(168, 85, 247, .4);
+}
+
+.case-action,
+.case-border {
+  --card-duration: 150ms;
+  --card-easing: cubic-bezier(.4, 0, .2, 1);
+}
+
+.case-border {
+  --card-base-border: 1px solid var(--color-slate-800);
+  --card-active-border: 1px solid color-mix(in oklab, var(--case-accent) 50%, transparent);
+}
+
+.case-action,
+.case-feature {
+  --card-hover-transform: scale(1.05);
+}
+
+.case-action {
+  --card-active-shadow: var(--case-glow);
+  --card-hover-icon: translateX(.25rem);
+}
+
+.case-feature {
+  --card-hover-icon: scale(1.1);
+}

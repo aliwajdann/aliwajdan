@@ -201,7 +201,7 @@ export default function Contact() {
                   href={item.link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="interactive-card flex items-center justify-between rounded-[1.5rem] border border-white/8 bg-white/[0.03] px-4 py-4"
+                  className="contact-method interactive-card flex items-center justify-between rounded-[1.5rem] border border-white/8 bg-white/[0.03] px-4 py-4"
                 >
                   <div className="flex items-center gap-4">
                     <div className="rounded-2xl border border-cyan-300/14 bg-cyan-300/10 p-3 text-cyan-200">
@@ -214,7 +214,7 @@ export default function Contact() {
                       <p className="mt-1 text-sm text-slate-200">{item.value}</p>
                     </div>
                   </div>
-                  <ArrowUpRight size={17} className="text-slate-500" />
+                  <ArrowUpRight size={17} className="card-motion-icon text-slate-500" />
                 </a>
               ))}
             </div>

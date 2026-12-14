@@ -19,7 +19,7 @@ export default function PortfolioCaseStudy() {
   ];
 
   return (
-    <div id="case-study" className="min-h-screen bg-slate-950 relative overflow-hidden">
+    <div id="case-study" className="case-portfolio min-h-screen bg-slate-950 relative overflow-hidden">
       {/* Background Elements */}
       <div className="absolute inset-0 overflow-hidden">
         <div className="absolute top-1/4 -left-48 w-96 h-96 bg-pink-500/10 rounded-full blur-3xl" />
@@ -66,10 +66,10 @@ export default function PortfolioCaseStudy() {
               prefetch={false}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-center group px-6 py-3 bg-gradient-to-r from-pink-600 to-purple-600 rounded-lg font-medium text-white flex items-center gap-2 hover:shadow-[0_0_30px_rgba(236,72,153,0.4)] transition-all hover:scale-105"
+              className="case-action card-motion card-shadow text-center px-6 py-3 bg-gradient-to-r from-pink-600 to-purple-600 rounded-lg font-medium text-white flex items-center gap-2"
             >
               View Live Site
-              <ExternalLink className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              <ExternalLink className="card-motion-icon w-4 h-4" />
             </Link>
           </div>
         </div>
@@ -102,7 +102,7 @@ export default function PortfolioCaseStudy() {
             {['Next.js', 'TypeScript', 'Tailwind CSS', 'Framer Motion', 'React Hooks'].map((tech, i) => (
               <span
                 key={i}
-                className="px-4 py-2 bg-slate-900/50 border border-slate-800 rounded-lg text-sm text-slate-300 hover:border-pink-500/50 transition-all"
+                className="case-border card-motion card-accent card-motion-tint-only px-4 py-2 bg-slate-900/50 border rounded-lg text-sm text-slate-300"
               >
                 {tech}
               </span>
@@ -127,9 +127,9 @@ export default function PortfolioCaseStudy() {
               return (
                 <div
                   key={i}
-                  className="group p-6 rounded-2xl bg-slate-900/50 border border-slate-800 hover:border-pink-500/50 transition-all hover:scale-105"
+                  className="case-feature case-border card-motion card-accent p-6 rounded-2xl bg-slate-900/50 border"
                 >
-                  <div className="inline-flex p-3 rounded-xl bg-gradient-to-br from-pink-600 to-purple-600 mb-4 group-hover:scale-110 transition-transform">
+                  <div className="card-motion-icon inline-flex p-3 rounded-xl bg-gradient-to-br from-pink-600 to-purple-600 mb-4">
                     <Icon className="w-5 h-5 text-white" />
                   </div>
                   <h4 className="text-lg font-bold text-white mb-2">{feature.title}</h4>
@@ -149,7 +149,7 @@ export default function PortfolioCaseStudy() {
               return (
                 <div
                   key={i}
-                  className="p-6 rounded-2xl bg-slate-900/50 border border-slate-800 text-center hover:border-pink-500/50 transition-all"
+                  className="case-border card-motion card-accent card-motion-tint-only p-6 rounded-2xl bg-slate-900/50 border text-center"
                 >
                   <Icon className="w-8 h-8 text-pink-400 mx-auto mb-3" />
                   <div className="text-3xl font-bold text-white mb-1">{stat.value}</div>
@@ -195,7 +195,7 @@ export default function PortfolioCaseStudy() {
             <Link
               href="/#contact"
               prefetch={false}
-              className="inline-block px-8 py-4 bg-gradient-to-r from-pink-600 to-purple-600 rounded-full font-semibold text-white hover:shadow-[0_0_30px_rgba(236,72,153,0.4)] transition-all hover:scale-105"
+              className="case-action card-motion card-shadow inline-block px-8 py-4 bg-gradient-to-r from-pink-600 to-purple-600 rounded-full font-semibold text-white"
             >
               Get in Touch
             </Link>
@@ -208,7 +208,7 @@ export default function PortfolioCaseStudy() {
 
 function DetailCard({ title, value }: { title: string; value: string }) {
   return (
-    <div className="p-6 rounded-2xl bg-slate-900/50 border border-slate-800">
+    <div className="card-motion card-motion-tint-only p-6 rounded-2xl bg-slate-900/50 border border-slate-800">
       <p className="text-xs uppercase text-slate-500 mb-2 tracking-wider">{title}</p>
       <p className="text-lg font-bold text-white">{value}</p>
     </div>
