@@ -58,11 +58,11 @@ export default function Projects() {
   return (
     <div id="projects">
       {projects.map(({ id, title, copy, screenshot }) => (
-        <section key={id} className={`project-scene project-${id}`} aria-labelledby={`${id}-title`} data-project>
-          <h2 id={`${id}-title`} data-reveal>{title}</h2>
+        <section key={id} className={`project-scene project-${id}`} aria-labelledby={`${id}-title`}>
+          <h2 id={`${id}-title`}>{title}</h2>
           <div className="project-layout">
             <p>{copy}</p>
-            <div className="project-preview" data-project-card>
+            <div className="project-preview">
               <div className="preview-toolbar" aria-hidden="true"><span /><span /><span /></div>
               {screenshot ? (
                 <div className="project-screenshot">

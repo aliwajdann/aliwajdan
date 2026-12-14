@@ -19,6 +19,16 @@ html {
   scroll-behavior: smooth;
 }
 
+html[data-lite-hardware] {
+  scroll-behavior: auto;
+}
+
+@media (hover: none) and (pointer: coarse), (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
 body {
   margin: 0;
   min-height: 100vh;
@@ -171,11 +181,6 @@ h6 {
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
     box-shadow: 0 12px 36px rgba(2, 6, 23, 0.3);
-  }
-
-  .section-shell {
-    content-visibility: auto;
-    contain-intrinsic-size: 1px 840px;
   }
 
   .section-title {

@@ -1,29 +1,9 @@
-"use client"
 import "../legacy-utilities.css";
-import React, { useState, useEffect, useRef } from 'react';
+import type { ReactNode } from 'react';
+import Link from 'next/link';
 import { ArrowLeft, CheckCircle, Zap, ShoppingCart, Database, Layout, ExternalLink, TrendingUp, Users, Star } from 'lucide-react';
 
 export default function VelanoCaseStudy() {
-  const [isVisible, setIsVisible] = useState(false);
-  const sectionRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-        }
-      },
-      { threshold: 0.1 }
-    );
-
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current);
-    }
-
-    return () => observer.disconnect();
-  }, []);
-
   const features = [
     { icon: ShoppingCart, title: 'Smart Cart System', desc: 'Custom UI for cart drawer + full cart page with real-time updates' },
     { icon: Zap, title: 'Lightning Fast', desc: 'Ultra-fast product pages with variant support (size/color) and instant loading' },
@@ -39,7 +19,7 @@ export default function VelanoCaseStudy() {
   ];
 
   return (
-    <div ref={sectionRef} className="min-h-screen bg-slate-950 relative overflow-hidden">
+    <div id="case-study" className="min-h-screen bg-slate-950 relative overflow-hidden">
       {/* Background Elements */}
       <div className="absolute inset-0 overflow-hidden">
         <div className="absolute top-1/4 -left-48 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl" />
@@ -49,20 +29,17 @@ export default function VelanoCaseStudy() {
 
       <div className="relative z-10 container mx-auto px-4 sm:px-6 py-12 sm:py-20">
         {/* Back Button */}
-        <a 
-          href="/#work"
-          className={`inline-flex items-center gap-2 text-sm text-slate-400 hover:text-white transition-all hover:gap-3 mb-8 sm:mb-12 ${
-            isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-4'
-          }`}
+        <Link
+          href="/#projects"
+          prefetch={false}
+          className="inline-flex items-center gap-2 text-sm text-slate-400 hover:text-white transition-all hover:gap-3 mb-8 sm:mb-12"
         >
           <ArrowLeft className="w-4 h-4" />
           Back to Projects
-        </a>
+        </Link>
 
         {/* Header Section */}
-        <div className={`max-w-5xl mx-auto mb-12 sm:mb-16 transition-all duration-700 ${
-          isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-        }`}>
+        <div className="max-w-5xl mx-auto mb-12 sm:mb-16">
           {/* Category Badge */}
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-purple-500/10 border border-purple-500/20 backdrop-blur-sm mb-6">
             <ShoppingCart className="w-4 h-4 text-purple-400" />
@@ -97,9 +74,7 @@ export default function VelanoCaseStudy() {
         </div>
 
         {/* Key Details Grid */}
-        <div className={`max-w-5xl mx-auto grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-16 transition-all duration-700 delay-100 ${
-          isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-        }`}>
+        <div className="max-w-5xl mx-auto grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-16">
           <DetailCard title="Timeline" value="1.5 Months" />
           <DetailCard title="My Role" value="Full-Stack Dev" />
           <DetailCard title="Platform" value="velanoshop.store" />
@@ -107,9 +82,7 @@ export default function VelanoCaseStudy() {
         </div>
 
         {/* Project Image Placeholder */}
-        {/* <div className={`max-w-5xl mx-auto mb-16 transition-all duration-700 delay-200 ${
-          isVisible ? 'opacity-100 scale-100' : 'opacity-0 scale-95'
-        }`}>
+        {/* <div className="max-w-5xl mx-auto mb-16">
           <div className="relative aspect-video rounded-3xl overflow-hidden border border-slate-800 bg-slate-900">
             <div className="absolute inset-0 bg-gradient-to-br from-purple-600/20 to-pink-600/20" />
             <div className="absolute inset-0 flex items-center justify-center">
@@ -122,9 +95,7 @@ export default function VelanoCaseStudy() {
         </div> */}
 
         {/* Tech Stack */}
-        <div className={`max-w-5xl mx-auto mb-16 transition-all duration-700 delay-300 ${
-          isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-        }`}>
+        <div className="max-w-5xl mx-auto mb-16">
           <h3 className="text-2xl font-bold text-white mb-6">Tech Stack</h3>
           <div className="flex flex-wrap gap-3">
             {['Next.js', 'TypeScript', 'Tailwind CSS', 'Firebase', 'Firestore', 'Redux', 'Framer Motion'].map((tech, i) => (
@@ -139,24 +110,16 @@ export default function VelanoCaseStudy() {
         </div>
 
         {/* The Problem */}
-        <Section
-          title="The Problem"
-          delay={400}
-          isVisible={isVisible}
-        >
+        <Section title="The Problem">
           <p className="text-slate-400 leading-relaxed text-base sm:text-lg">
-            The store required a clean, fast, and easy-to-manage e-commerce system that didn't rely on 
+            The store required a clean, fast, and easy-to-manage e-commerce system that didn&apos;t rely on
             Shopify or expensive platforms. The goal was to build a custom solution with full ownership, 
             smooth UX, and low running costs while maintaining professional quality and scalability.
           </p>
         </Section>
 
         {/* The Solution */}
-        <Section
-          title="The Solution"
-          delay={500}
-          isVisible={isVisible}
-        >
+        <Section title="The Solution">
           <div className="grid md:grid-cols-2 gap-6">
             {features.map((feature, i) => {
               const Icon = feature.icon;
@@ -177,11 +140,7 @@ export default function VelanoCaseStudy() {
         </Section>
 
         {/* Results */}
-        <Section
-          title="Outcome & Impact"
-          delay={600}
-          isVisible={isVisible}
-        >
+        <Section title="Outcome & Impact">
           {/* Stats */}
           <div className="grid grid-cols-3 gap-4 mb-8">
             {stats.map((stat, i) => {
@@ -207,18 +166,17 @@ export default function VelanoCaseStudy() {
         </Section>
 
         {/* CTA */}
-        <div className={`max-w-5xl mx-auto text-center mt-16 transition-all duration-700 delay-700 ${
-          isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-        }`}>
+        <div className="max-w-5xl mx-auto text-center mt-16">
           <div className="p-8 rounded-3xl bg-gradient-to-r from-purple-600/10 to-pink-600/10 border border-purple-500/20">
             <h3 className="text-2xl font-bold text-white mb-4">Interested in a similar project?</h3>
-            <p className="text-slate-400 mb-6">Let's build something amazing together.</p>
-            <a
+            <p className="text-slate-400 mb-6">Let&apos;s build something amazing together.</p>
+            <Link
               href="/#contact"
+              prefetch={false}
               className="inline-block px-8 py-4 bg-gradient-to-r from-purple-600 to-pink-600 rounded-full font-semibold text-white hover:shadow-[0_0_30px_rgba(168,85,247,0.4)] transition-all hover:scale-105"
             >
               Start a Project
-            </a>
+            </Link>
           </div>
         </div>
       </div>
@@ -235,21 +193,9 @@ function DetailCard({ title, value }: { title: string; value: string }) {
   );
 }
 
-function Section({ 
-  title, 
-  children, 
-  delay, 
-  isVisible 
-}: { 
-  title: string; 
-  children: React.ReactNode; 
-  delay: number;
-  isVisible: boolean;
-}) {
+function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <div className={`max-w-5xl mx-auto mb-16 transition-all duration-700 ${
-      isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-    }`} style={{ transitionDelay: `${delay}ms` }}>
+    <div className="max-w-5xl mx-auto mb-16">
       <h2 className="text-3xl font-bold bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent mb-6">
         {title}
       </h2>

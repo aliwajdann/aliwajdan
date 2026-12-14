@@ -5,7 +5,7 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Code2, Menu, Send, X } from "lucide-react";
 import Link from "next/link";
-import { shouldReduceMotion } from "@/app/lib/motion";
+import { isLiteMode } from "@/app/lib/motion";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
@@ -25,18 +25,11 @@ const Navbar = () => {
   const progressRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const reducedMotion = shouldReduceMotion();
+    const liteMode = isLiteMode();
     const ctx = gsap.context(() => {
-      if (reducedMotion) {
+      if (liteMode) {
         return;
       }
-
-      gsap.from(".nav-shell", {
-        y: -24,
-        opacity: 0,
-        duration: 0.7,
-        ease: "power3.out",
-      });
 
       ScrollTrigger.create({
         start: 0,

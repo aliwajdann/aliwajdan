@@ -1,8 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useState } from "react";
 import {
   ArrowUpRight,
   CheckCircle2,
@@ -13,11 +11,6 @@ import {
   MapPin,
   Send,
 } from "lucide-react";
-import { shouldReduceMotion } from "@/app/lib/motion";
-
-if (typeof window !== "undefined") {
-  gsap.registerPlugin(ScrollTrigger);
-}
 
 const contactMethods = [
   {
@@ -41,7 +34,6 @@ const contactMethods = [
 ];
 
 export default function Contact() {
-  const sectionRef = useRef<HTMLElement>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [error, setError] = useState("");
@@ -51,34 +43,6 @@ export default function Contact() {
     subject: "",
     message: "",
   });
-
-  useEffect(() => {
-    const reducedMotion = shouldReduceMotion();
-    if (reducedMotion) {
-      return;
-    }
-
-    const ctx = gsap.context(() => {
-      gsap.from(".contact-intro", {
-        scrollTrigger: { trigger: ".contact-intro", start: "top 80%" },
-        opacity: 0,
-        y: 32,
-        duration: 0.7,
-        ease: "power3.out",
-      });
-
-      gsap.from(".contact-panel", {
-        scrollTrigger: { trigger: ".contact-grid", start: "top 82%" },
-        opacity: 0,
-        y: 34,
-        duration: 0.65,
-        stagger: 0.12,
-        ease: "power3.out",
-      });
-    }, sectionRef);
-
-    return () => ctx.revert();
-  }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -119,19 +83,18 @@ export default function Contact() {
 
   return (
     <section
-      ref={sectionRef}
       id="contact"
       className="section-shell pb-16 pt-16 lg:pb-20 lg:pt-28"
     >
-      <div className="contact-intro mx-auto max-w-7xl">
+      <div className="mx-auto max-w-7xl">
         <span className="section-kicker">Get in Touch</span>
         <h2 className="section-title mt-6 max-w-4xl text-white">
           Ready to scale your business with a high-converting website?
         </h2>
       </div>
 
-      <div className="contact-grid mx-auto mt-12 grid max-w-7xl gap-6 lg:grid-cols-[minmax(0,1.1fr)_360px]">
-        <div className="contact-panel glass-panel rounded-[2rem] p-5 sm:p-7 lg:p-10">
+      <div className="mx-auto mt-12 grid max-w-7xl gap-6 lg:grid-cols-[minmax(0,1.1fr)_360px]">
+        <div className="glass-panel rounded-[2rem] p-5 sm:p-7 lg:p-10">
           {isSubmitted ? (
             <div className="flex min-h-[420px] flex-col items-center justify-center text-center">
               <div className="flex h-18 w-18 items-center justify-center rounded-full bg-cyan-300/14 text-cyan-200">
@@ -226,7 +189,7 @@ export default function Contact() {
           )}
         </div>
 
-        <div className="contact-panel flex flex-col gap-6">
+        <div className="flex flex-col gap-6">
           <div className="glass-panel rounded-[2rem] p-5 sm:p-7">
             <h3 className="text-2xl font-semibold tracking-[-0.04em] text-white">
               Connect directly

@@ -1,29 +1,9 @@
-"use client"
 import "../legacy-utilities.css";
-import React, { useState, useEffect, useRef } from 'react';
+import type { ReactNode } from 'react';
+import Link from 'next/link';
 import { ArrowLeft, Sparkles, Code2, Layout, Monitor, Cpu, ExternalLink, TrendingUp, Users, Award } from 'lucide-react';
 
 export default function PortfolioCaseStudy() {
-  const [isVisible, setIsVisible] = useState(false);
-  const sectionRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-        }
-      },
-      { threshold: 0.1 }
-    );
-
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current);
-    }
-
-    return () => observer.disconnect();
-  }, []);
-
   const features = [
     { icon: Sparkles, title: 'Custom Branding', desc: 'Custom UI with gradients, glass effects, and motion to match personal branding' },
     { icon: Monitor, title: 'Instant Clarity', desc: 'Hero section with instant clarity: who I am, what I do, what I offer' },
@@ -39,7 +19,7 @@ export default function PortfolioCaseStudy() {
   ];
 
   return (
-    <div ref={sectionRef} className="min-h-screen bg-slate-950 relative overflow-hidden">
+    <div id="case-study" className="min-h-screen bg-slate-950 relative overflow-hidden">
       {/* Background Elements */}
       <div className="absolute inset-0 overflow-hidden">
         <div className="absolute top-1/4 -left-48 w-96 h-96 bg-pink-500/10 rounded-full blur-3xl" />
@@ -49,20 +29,17 @@ export default function PortfolioCaseStudy() {
 
       <div className="relative z-10 container mx-auto px-4 sm:px-6 py-12 sm:py-20">
         {/* Back Button */}
-        <a 
-          href="/#work"
-          className={`inline-flex items-center gap-2 text-sm text-slate-400 hover:text-white transition-all hover:gap-3 mb-8 sm:mb-12 ${
-            isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-4'
-          }`}
+        <Link
+          href="/#projects"
+          prefetch={false}
+          className="inline-flex items-center gap-2 text-sm text-slate-400 hover:text-white transition-all hover:gap-3 mb-8 sm:mb-12"
         >
           <ArrowLeft className="w-4 h-4" />
           Back to Projects
-        </a>
+        </Link>
 
         {/* Header Section */}
-        <div className={`max-w-5xl mx-auto mb-12 sm:mb-16 transition-all duration-700 ${
-          isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-        }`}>
+        <div className="max-w-5xl mx-auto mb-12 sm:mb-16">
           {/* Category Badge */}
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-pink-500/10 border border-pink-500/20 backdrop-blur-sm mb-6">
             <Sparkles className="w-4 h-4 text-pink-400" />
@@ -84,22 +61,21 @@ export default function PortfolioCaseStudy() {
 
           {/* Action Buttons */}
           <div className="flex flex-wrap justify-center gap-4 w-full">
-            <a
+            <Link
               href="/"
+              prefetch={false}
               target="_blank"
               rel="noopener noreferrer"
               className="text-center group px-6 py-3 bg-gradient-to-r from-pink-600 to-purple-600 rounded-lg font-medium text-white flex items-center gap-2 hover:shadow-[0_0_30px_rgba(236,72,153,0.4)] transition-all hover:scale-105"
             >
               View Live Site
               <ExternalLink className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-            </a>
+            </Link>
           </div>
         </div>
 
         {/* Key Details Grid */}
-        <div className={`max-w-5xl mx-auto grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-16 transition-all duration-700 delay-100 ${
-          isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-        }`}>
+        <div className="max-w-5xl mx-auto grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-16">
           <DetailCard title="Timeline" value="1 Week" />
           <DetailCard title="My Role" value="Designer & Dev" />
           <DetailCard title="Type" value="Personal Project" />
@@ -107,9 +83,7 @@ export default function PortfolioCaseStudy() {
         </div>
 
         {/* Project Image Placeholder */}
-        {/* <div className={`max-w-5xl mx-auto mb-16 transition-all duration-700 delay-200 ${
-          isVisible ? 'opacity-100 scale-100' : 'opacity-0 scale-95'
-        }`}>
+        {/* <div className="max-w-5xl mx-auto mb-16">
           <div className="relative aspect-video rounded-3xl overflow-hidden border border-slate-800 bg-slate-900">
             <div className="absolute inset-0 bg-gradient-to-br from-pink-600/20 to-purple-600/20" />
             <div className="absolute inset-0 flex items-center justify-center">
@@ -122,9 +96,7 @@ export default function PortfolioCaseStudy() {
         </div> */}
 
         {/* Tech Stack */}
-        <div className={`max-w-5xl mx-auto mb-16 transition-all duration-700 delay-300 ${
-          isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-        }`}>
+        <div className="max-w-5xl mx-auto mb-16">
           <h3 className="text-2xl font-bold text-white mb-6">Tech Stack</h3>
           <div className="flex flex-wrap gap-3">
             {['Next.js', 'TypeScript', 'Tailwind CSS', 'Framer Motion', 'React Hooks'].map((tech, i) => (
@@ -139,11 +111,7 @@ export default function PortfolioCaseStudy() {
         </div>
 
         {/* The Problem */}
-        <Section
-          title="The Problem"
-          delay={400}
-          isVisible={isVisible}
-        >
+        <Section title="The Problem">
           <p className="text-slate-400 leading-relaxed text-base sm:text-lg">
             I needed a portfolio that looked modern, clean, and professional—without feeling generic. 
             Something that reflects who I am, shows real projects, and convinces a client or recruiter in 10 seconds. 
@@ -152,11 +120,7 @@ export default function PortfolioCaseStudy() {
         </Section>
 
         {/* The Solution */}
-        <Section
-          title="The Solution"
-          delay={500}
-          isVisible={isVisible}
-        >
+        <Section title="The Solution">
           <div className="grid md:grid-cols-2 gap-6">
             {features.map((feature, i) => {
               const Icon = feature.icon;
@@ -177,11 +141,7 @@ export default function PortfolioCaseStudy() {
         </Section>
 
         {/* Results */}
-        <Section
-          title="Outcome & Impact"
-          delay={600}
-          isVisible={isVisible}
-        >
+        <Section title="Outcome & Impact">
           {/* Stats */}
           <div className="grid grid-cols-3 gap-4 mb-8">
             {stats.map((stat, i) => {
@@ -208,11 +168,7 @@ export default function PortfolioCaseStudy() {
         </Section>
 
         {/* Key Features Highlight */}
-        <Section
-          title="Design Decisions"
-          delay={700}
-          isVisible={isVisible}
-        >
+        <Section title="Design Decisions">
           <div className="grid sm:grid-cols-2 gap-6">
             <div className="p-6 rounded-2xl bg-gradient-to-br from-pink-600/10 to-purple-600/10 border border-pink-500/20">
               <h4 className="text-lg font-bold text-white mb-3">Visual Hierarchy</h4>
@@ -232,18 +188,17 @@ export default function PortfolioCaseStudy() {
         </Section>
 
         {/* CTA */}
-        <div className={`max-w-5xl mx-auto text-center mt-16 transition-all duration-700 delay-800 ${
-          isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-        }`}>
+        <div className="max-w-5xl mx-auto text-center mt-16">
           <div className="p-8 rounded-3xl bg-gradient-to-r from-pink-600/10 to-purple-600/10 border border-pink-500/20">
             <h3 className="text-2xl font-bold text-white mb-4">Need a portfolio that stands out?</h3>
             <p className="text-slate-400 mb-6">Let me help you build your digital identity.</p>
-            <a
-              href="#contact"
+            <Link
+              href="/#contact"
+              prefetch={false}
               className="inline-block px-8 py-4 bg-gradient-to-r from-pink-600 to-purple-600 rounded-full font-semibold text-white hover:shadow-[0_0_30px_rgba(236,72,153,0.4)] transition-all hover:scale-105"
             >
               Get in Touch
-            </a>
+            </Link>
           </div>
         </div>
       </div>
@@ -260,21 +215,9 @@ function DetailCard({ title, value }: { title: string; value: string }) {
   );
 }
 
-function Section({ 
-  title, 
-  children, 
-  delay, 
-  isVisible 
-}: { 
-  title: string; 
-  children: React.ReactNode; 
-  delay: number;
-  isVisible: boolean;
-}) {
+function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <div className={`max-w-5xl mx-auto mb-16 transition-all duration-700 ${
-      isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-    }`} style={{ transitionDelay: `${delay}ms` }}>
+    <div className="max-w-5xl mx-auto mb-16">
       <h2 className="text-3xl font-bold bg-gradient-to-r from-pink-400 to-purple-400 bg-clip-text text-transparent mb-6">
         {title}
       </h2>

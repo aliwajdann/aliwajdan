@@ -1,6 +1,6 @@
 import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { desktopMotionQuery, motionQuery } from "./portfolio-motion-media";
+
+const desktopMotionQuery = "(prefers-reduced-motion: no-preference) and (min-width: 768px) and (hover: hover) and (pointer: fine) and (not (any-pointer: coarse))";
 
 function loadHeroRing(ring: HTMLElement) {
   let active = true;
@@ -63,88 +63,16 @@ function attachMagneticHover(links: HTMLElement[]) {
 }
 
 export function mountPortfolioMotion(root: HTMLElement) {
-  gsap.registerPlugin(ScrollTrigger);
   const media = gsap.matchMedia(root);
   const ring = root.querySelector<HTMLElement>("[data-hero-ring]");
-  const revealed = new WeakSet<Element>();
 
-  media.add({ motion: motionQuery, desktop: desktopMotionQuery }, (context) => {
-    if (!context.conditions?.motion) return;
-
-    const desktop = context.conditions.desktop && navigator.maxTouchPoints === 0;
-    const selector = desktop ? "[data-reveal]" : "[data-reveal], [data-process-card], [data-project-card]";
-    const reveal = new IntersectionObserver((entries) => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        const element = entry.target;
-        reveal.unobserve(element);
-        revealed.add(element);
-        context.add(() => {
-          gsap.from(element, {
-            y: 22,
-            duration: .42,
-            ease: "power2.out",
-            clearProps: "transform",
-          });
-        });
-      }
-    }, { rootMargin: "0px 0px -8% 0px" });
-
-    root.querySelectorAll(selector).forEach((element) => {
-      if (revealed.has(element)) return;
-      if (!desktop) {
-        reveal.observe(element);
-        return;
-      }
-      const bounds = element.getBoundingClientRect();
-      if (window.scrollY > 0 ? bounds.bottom > 0 : bounds.top >= window.innerHeight) {
-        reveal.observe(element);
-      }
-    });
-
-    if (!desktop) return () => reveal.disconnect();
-
-    root.querySelectorAll("[data-project-card]").forEach((card) => {
-      gsap.fromTo(card,
-        { transformPerspective: 1600, rotationY: -14, rotationX: 5, y: 36 },
-        {
-          rotationY: -3,
-          rotationX: 1,
-          y: 0,
-          ease: "none",
-          scrollTrigger: { trigger: card, start: "top 94%", end: "top 28%", scrub: true },
-        },
-      );
-    });
-
-    const process = root.querySelector<HTMLElement>("[data-process]");
-    const cards = Array.from(process?.querySelectorAll<HTMLElement>("[data-process-card]") ?? []);
-    if (process && cards.length === 3) {
-      gsap.from(cards, {
-        x: (index: number) => cards[1].offsetLeft - cards[index].offsetLeft + (index - 1) * 14,
-        y: (index: number) => (2 - index) * 15,
-        rotation: (index: number) => (index - 1) * 3,
-        ease: "power2.out",
-        scrollTrigger: {
-          trigger: process,
-          start: "top 96%",
-          end: "top 56%",
-          scrub: true,
-          invalidateOnRefresh: true,
-        },
-      });
-    }
-
-    const faq = root.querySelector("[data-faq]");
-    const refresh = () => ScrollTrigger.refresh();
-    faq?.addEventListener("toggle", refresh, true);
+  media.add(desktopMotionQuery, () => {
+    if (navigator.maxTouchPoints !== 0) return;
 
     const detachHover = attachMagneticHover(Array.from(root.querySelectorAll("[data-magnetic]")));
     const unmountRing = ring && loadHeroRing(ring);
 
     return () => {
-      reveal.disconnect();
-      faq?.removeEventListener("toggle", refresh, true);
       detachHover();
       unmountRing?.();
     };

@@ -1,13 +1,15 @@
-export function shouldReduceMotion(): boolean {
-  if (typeof window === "undefined") {
-    return true;
-  }
+export const liteModeQuery = "(max-width: 767px), (hover: none) and (pointer: coarse), (prefers-reduced-motion: reduce)";
 
-  const prefersReducedMotion = window.matchMedia(
-    "(prefers-reduced-motion: reduce)"
-  ).matches;
-  const isMobileViewport = window.matchMedia("(max-width: 768px)").matches;
-  const isCoarsePointer = window.matchMedia("(pointer: coarse)").matches;
+export function hasLiteHardware({ hardwareConcurrency, deviceMemory }: {
+  hardwareConcurrency?: number;
+  deviceMemory?: number;
+}): boolean {
+  return (typeof hardwareConcurrency === "number" && hardwareConcurrency <= 4)
+    || (typeof deviceMemory === "number" && deviceMemory <= 4);
+}
 
-  return prefersReducedMotion || isMobileViewport || isCoarsePointer;
+export function isLiteMode(): boolean {
+  return typeof window === "undefined"
+    || hasLiteHardware(window.navigator)
+    || window.matchMedia(liteModeQuery).matches;
 }

@@ -7,10 +7,10 @@ const steps = [
 export default function Process() {
   return (
     <section className="portfolio-process" aria-labelledby="process-title">
-      <h2 className="portfolio-title" id="process-title" data-reveal>How I work</h2>
-      <ol className="process-cards" data-process>
+      <h2 className="portfolio-title" id="process-title">How I work</h2>
+      <ol className="process-cards">
         {steps.map(({ title, copy }) => (
-          <li className="process-card" key={title} data-process-card>
+          <li className="process-card" key={title}>
             <h3>{title}</h3>
             <p>{copy}</p>
           </li>

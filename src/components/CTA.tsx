@@ -1,40 +1,9 @@
-"use client";
-
-import { useEffect, useRef } from "react";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowUpRight, Sparkles } from "lucide-react";
-import { shouldReduceMotion } from "@/app/lib/motion";
-
-if (typeof window !== "undefined") {
-  gsap.registerPlugin(ScrollTrigger);
-}
 
 export default function CTA() {
-  const sectionRef = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const reducedMotion = shouldReduceMotion();
-    if (reducedMotion) {
-      return;
-    }
-
-    const ctx = gsap.context(() => {
-      gsap.from(".cta-content", {
-        scrollTrigger: { trigger: ".cta-content", start: "top 85%" },
-        opacity: 0,
-        y: 40,
-        duration: 0.8,
-        ease: "power3.out",
-      });
-    }, sectionRef);
-
-    return () => ctx.revert();
-  }, []);
-
   return (
-    <section ref={sectionRef} className="section-shell py-16 lg:py-28">
-      <div className="cta-content glass-panel relative mx-auto max-w-7xl overflow-hidden rounded-[3rem] p-8 text-center sm:p-16 lg:p-24">
+    <section className="section-shell py-16 lg:py-28">
+      <div className="glass-panel relative mx-auto max-w-7xl overflow-hidden rounded-[3rem] p-8 text-center sm:p-16 lg:p-24">
         <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_center,rgba(34,211,238,0.15),transparent_70%)]" />
         
         <div className="mx-auto flex w-fit items-center gap-2 rounded-full border border-cyan-300/20 bg-cyan-300/10 px-4 py-2 text-xs font-semibold uppercase tracking-widest text-cyan-200">

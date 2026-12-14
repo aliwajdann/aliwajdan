@@ -24,10 +24,10 @@ export function ServicesStrip() {
 export default function Services() {
   return (
     <section id="services" className="portfolio-services" aria-labelledby="services-title">
-      <h2 id="services-title" className="portfolio-title" data-reveal>What I do</h2>
+      <h2 id="services-title" className="portfolio-title">What I do</h2>
       <div>
         {services.map(({ title, copy }) => (
-          <div key={title} className="service-row" data-reveal>
+          <div key={title} className="service-row">
             <h3>{title}</h3>
             <p>{copy}</p>
           </div>

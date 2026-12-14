@@ -16,8 +16,8 @@ const faqs = [
 export default function FAQ() {
   return (
     <section className="portfolio-faq" aria-labelledby="faq-title">
-      <h2 className="portfolio-title" id="faq-title" data-reveal>Questions</h2>
-      <div data-faq>
+      <h2 className="portfolio-title" id="faq-title">Questions</h2>
+      <div>
         {faqs.map(({ question, answer }) => (
           <details key={question} open>
             <summary>{question}</summary>
