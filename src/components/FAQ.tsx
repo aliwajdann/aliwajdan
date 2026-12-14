@@ -1,15 +1,27 @@
 "use client";
 
 import { useId, useState } from "react";
+import { projects, type ProjectId } from "@/app/lib/projects";
+
+function ProjectSite({ id }: { id: ProjectId }) {
+  const project = projects.find((entry) => entry.id === id);
+  if (!project) return null;
+
+  return (
+    <a href={project.url} target="_blank" rel="noopener noreferrer" aria-label={`Visit ${project.title} (opens in a new tab)`}>
+      {new URL(project.url).hostname}
+    </a>
+  );
+}
 
 const faqs = [
   {
     question: "Can you build from my Figma design?",
-    answer: "Yes. I built mellme.com from a Figma design on my own.",
+    answer: <>Yes. I built <ProjectSite id="mellme" /> from a Figma design on my own.</>,
   },
   {
     question: "Can you improve a store I already have?",
-    answer: "Yes. On leder-klaus.de I worked on the interface and the path to ordering.",
+    answer: <>Yes. On <ProjectSite id="leder-klaus" /> I worked on the interface and the path to ordering.</>,
   },
   {
     question: "Do you only work with Shopify?",

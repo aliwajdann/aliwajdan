@@ -1,32 +1,5 @@
-import Image, { type StaticImageData } from "next/image";
-
-const projects: {
-  id: string;
-  title: string;
-  copy: string;
-  screenshot?: StaticImageData;
-}[] = [
-  {
-    id: "mellme",
-    title: "mellme",
-    copy: "A Shopify store I built on my own, from Figma design to working site.",
-  },
-  {
-    id: "leder-klaus",
-    title: "leder-klaus",
-    copy: "Conversion work: a cleaner interface, global font sizing and one-click sample ordering.",
-  },
-  {
-    id: "zellm",
-    title: "Zellm",
-    copy: "My own Next.js store, with a custom admin dashboard on Firebase.",
-  },
-  {
-    id: "selltrack",
-    title: "SellTrack",
-    copy: "A full-stack app built with React, Node, Express and Postgres.",
-  },
-];
+import Image from "next/image";
+import { projects, type Project } from "@/app/lib/projects";
 
 function StorePlaceholder({ title }: { title: string }) {
   return (
@@ -57,22 +30,31 @@ function DashboardPlaceholder() {
 export default function Projects() {
   return (
     <div id="projects">
-      {projects.map(({ id, title, copy, screenshot }) => (
+      {projects.map(({ id, title, displayTitle = title, description, screenshot, url }: Project) => (
         <section key={id} className={`project-scene project-${id}`} aria-labelledby={`${id}-title`}>
-          <h2 id={`${id}-title`}>{title}</h2>
-          <div className="project-layout">
-            <p>{copy}</p>
-            <div className="project-preview card-motion card-shadow">
-              <div className="project-frame">
-                <div className="preview-toolbar" aria-hidden="true"><span /><span /><span /></div>
-                {screenshot ? (
-                  <div className="project-screenshot">
-                    <Image src={screenshot} alt={`${title} screenshot`} className="card-motion-image" fill sizes="(max-width: 959px) 90vw, calc(45vw + 88px)" />
-                  </div>
-                ) : id === "selltrack" ? <DashboardPlaceholder /> : <StorePlaceholder title={title} />}
+          <a
+            className="project-link"
+            href={url}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Visit ${title} (opens in a new tab)`}
+            draggable={false}
+          >
+            <h2 id={`${id}-title`}>{displayTitle}</h2>
+            <div className="project-layout">
+              <p>{description}</p>
+              <div className="project-preview card-motion card-shadow">
+                <div className="project-frame">
+                  <div className="preview-toolbar" aria-hidden="true"><span /><span /><span /></div>
+                  {screenshot ? (
+                    <div className="project-screenshot">
+                      <Image src={screenshot} alt={`${displayTitle} screenshot`} className="card-motion-image" fill sizes="(max-width: 959px) 90vw, calc(45vw + 88px)" />
+                    </div>
+                  ) : id === "selltrack" ? <DashboardPlaceholder /> : <StorePlaceholder title={displayTitle} />}
+                </div>
               </div>
             </div>
-          </div>
+          </a>
         </section>
       ))}
     </div>

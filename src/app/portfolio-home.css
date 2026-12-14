@@ -258,7 +258,15 @@ body:has(.portfolio-home) {
 
 .project-scene {
   overflow: clip;
+}
+
+.project-link {
+  display: block;
   padding: clamp(56px, 6.7vw, 96px) var(--gutter) clamp(64px, 8.4vw, 120px);
+}
+
+.portfolio-home .project-link:focus-visible {
+  outline-offset: -7px;
 }
 
 .project-mellme {
