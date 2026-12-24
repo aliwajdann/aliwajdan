@@ -2,11 +2,11 @@ import { existsSync } from "node:fs";
 import { mkdir, writeFile } from "node:fs/promises";
 import { chromium, devices, errors } from "playwright";
 import sharp from "sharp";
-import { projectImagePath, projects } from "../src/app/lib/projects.mjs";
+import { projectCaptureSize, projectImagePath, projects } from "../src/app/lib/projects.mjs";
 
 const variants = [
-  { name: "desktop", viewport: { width: 1440, height: 900 }, maxWidth: 1600 },
-  { name: "mobile", viewport: { width: 390, height: 844 }, maxWidth: 800 },
+  { name: "desktop", maxWidth: 1600 },
+  { name: "mobile", maxWidth: 800 },
 ];
 const publicDirectory = new URL("../public/", import.meta.url);
 const maxBytes = 200_000;
@@ -41,7 +41,7 @@ async function dismissOverlays(page, waitForConsent = false) {
 async function capture(browser, project, variant) {
   const context = await browser.newContext({
     ...(variant.name === "mobile" ? devices["Pixel 7"] : {}),
-    viewport: variant.viewport,
+    viewport: projectCaptureSize(project, variant.name),
     deviceScaleFactor: 1,
     reducedMotion: "reduce",
     serviceWorkers: "block",
@@ -72,13 +72,16 @@ async function capture(browser, project, variant) {
       throw new Error(`Public homepage blocked at ${page.url()} (page title: ${title})`);
     }
 
-    await page.waitForLoadState("networkidle", { timeout });
+    await page.waitForLoadState("load", { timeout });
     await dismissOverlays(page, project.id === "leder-klaus");
     await page.evaluate(() => window.scrollTo({ top: 0, left: 0, behavior: "instant" }));
-    await page.waitForLoadState("networkidle", { timeout });
     await page.waitForFunction(async () => {
       await document.fonts.ready;
-      return true;
+      return [...document.images].every((image) => {
+        const bounds = image.getBoundingClientRect();
+        const inViewport = bounds.width > 0 && bounds.height > 0 && bounds.bottom > 0 && bounds.top < innerHeight;
+        return !inViewport || image.complete;
+      });
     }, undefined, { timeout });
 
     const screenshot = await page.screenshot({ animations: "disabled", scale: "css", timeout });
@@ -95,7 +98,7 @@ async function capture(browser, project, variant) {
 
 const channel = process.env.PLAYWRIGHT_CHANNEL ?? (existsSync(chromium.executablePath()) ? "chromium" : "chrome");
 const slug = process.argv[2];
-const selectedProjects = slug ? projects.filter((project) => (project.imageSlug ?? project.id) === slug) : projects;
+const selectedProjects = slug ? projects.filter((project) => project.id === slug) : projects;
 if (!selectedProjects.length) throw new Error(`Unknown project slug: ${slug}`);
 
 const browser = await chromium.launch({ channel });

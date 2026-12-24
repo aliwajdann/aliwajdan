@@ -1,91 +1,84 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { getImageProps } from "next/image";
-import { projectImagePath, projects, type Project } from "@/app/lib/projects.mjs";
+import Link from "next/link";
+import { featuredProjects, projectCaptureSize, projectCategories, projectImagePath, projects, type Project } from "@/app/lib/projects.mjs";
+import ProjectSlider from "@/components/ProjectSlider";
 
-function StorePlaceholder({ title }: { title: string }) {
-  return (
-    <div className="store-placeholder card-motion-image" aria-hidden="true">
-      <div className="store-navigation"><span>{title}</span><span>Shop</span></div>
-      <div className="store-banner">{title}</div>
-      <div className="store-products"><span /><span /><span /></div>
-    </div>
-  );
-}
-
-function DashboardPlaceholder() {
-  return (
-    <div className="dashboard-placeholder card-motion-image" aria-hidden="true">
-      <div className="dashboard-sidebar">SellTrack</div>
-      <div className="dashboard-content">
-        <div className="dashboard-summary"><span /><span /><span /></div>
-        <div className="dashboard-chart">
-          {["35%", "52%", "44%", "68%", "60%", "82%", "74%", "96%"].map((height) => (
-            <span key={height} style={{ height }} />
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function ProjectPreview({ project, displayTitle }: { project: Project; displayTitle: string }) {
+export function ProjectPreview({ project, sizes = "(max-width: 767px) 86vw, (max-width: 919px) 42vw, 28vw" }: { project: Project; sizes?: string }) {
   const desktop = projectImagePath(project, "desktop");
   const mobile = projectImagePath(project, "mobile");
   const hasScreenshots = [desktop, mobile].every((path) => existsSync(join(process.cwd(), "public", path)));
 
-  if (!hasScreenshots) {
-    return project.id === "selltrack" ? <DashboardPlaceholder /> : <StorePlaceholder title={displayTitle} />;
-  }
+  if (!hasScreenshots) return null;
 
-  const imageProps = {
-    alt: project.imageAlt,
-    className: "card-motion-image",
-    fill: true,
-    loading: "lazy",
-    sizes: "(max-width: 959px) 90vw, calc(45vw + 88px)",
-  } as const;
-  const { props: desktopImage } = getImageProps({ ...imageProps, src: desktop });
-  const { props: mobileImage } = getImageProps({ ...imageProps, src: mobile });
+  const alt = project.screenshotAlt ?? `${project.title} storefront`;
+  const desktopSize = projectCaptureSize(project, "desktop");
+  const mobileSize = projectCaptureSize(project, "mobile");
+  const { props: desktopImage } = getImageProps({
+    src: desktop, alt, ...desktopSize,
+    sizes,
+  });
+  const { props: mobileImage } = getImageProps({
+    src: mobile, alt, ...mobileSize, sizes: "(max-width: 400px) 36vw, 145px",
+  });
 
   return (
     <picture className="project-screenshot">
-      <source media="(max-width: 767px)" srcSet={mobileImage.srcSet} sizes={mobileImage.sizes} />
-      <img {...desktopImage} alt={project.imageAlt} draggable={false} />
+      <source media="(max-width: 767px)" srcSet={mobileImage.srcSet} sizes={mobileImage.sizes} {...mobileSize} />
+      <img {...desktopImage} alt={alt} draggable={false} />
     </picture>
+  );
+}
+
+function ProjectCard({ project, heading: Heading }: { project: Project; heading: "h2" | "h3" }) {
+  const { id, title, category, description, url, caseStudy } = project;
+
+  return (
+    <article className={`project-card project-${id}`} aria-labelledby={`${id}-title`}>
+      <div className="project-card-heading">
+        <p className="project-category">{projectCategories[category]}</p>
+        <Heading id={`${id}-title`}>{title}</Heading>
+      </div>
+      <ProjectPreview project={project} />
+      <div className="project-card-body">
+        <p>{description}</p>
+        <div className="project-card-actions">
+          <a className="project-action" href={url} target="_blank" rel="noopener noreferrer" aria-label={`Visit ${title} (opens in a new tab)`}>
+            Visit {title} <ArrowUpRight size={18} aria-hidden="true" />
+          </a>
+          {caseStudy && (
+            <Link className="project-action" href={caseStudy} aria-label={`Case study for ${title}`}>
+              Case study <ArrowRight size={18} aria-hidden="true" />
+            </Link>
+          )}
+        </div>
+      </div>
+    </article>
   );
 }
 
 export default function Projects() {
   return (
-    <div id="projects">
-      {projects.map((project: Project) => {
-        const { id, title, displayTitle = title, description, url } = project;
+    <section id="projects" className="portfolio-projects" aria-labelledby="featured-projects-title">
+      <div className="project-section-heading">
+        <h2 id="featured-projects-title" className="portfolio-title">Selected work</h2>
+        <Link className="portfolio-button portfolio-button-light" href="/projects">
+          View all projects <ArrowRight size={20} aria-hidden="true" />
+        </Link>
+      </div>
+      <ProjectSlider titles={featuredProjects.map(({ title }) => title)}>
+        {featuredProjects.map((project) => <li key={project.id}><ProjectCard project={project} heading="h3" /></li>)}
+      </ProjectSlider>
+    </section>
+  );
+}
 
-        return (
-          <section key={id} className={`project-scene project-${id}`} aria-labelledby={`${id}-title`}>
-            <a
-              className="project-link"
-              href={url}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`Visit ${title} (opens in a new tab)`}
-              draggable={false}
-            >
-              <h2 id={`${id}-title`}>{displayTitle}</h2>
-              <div className="project-layout">
-                <p>{description}</p>
-                <div className="project-preview card-motion card-shadow">
-                  <div className="project-frame">
-                    <div className="preview-toolbar" aria-hidden="true"><span /><span /><span /></div>
-                    <ProjectPreview project={project} displayTitle={displayTitle} />
-                  </div>
-                </div>
-              </div>
-            </a>
-          </section>
-        );
-      })}
-    </div>
+export function ProjectCatalog() {
+  return (
+    <ul className="project-grid project-catalog-grid" aria-label="Portfolio projects" role="list">
+      {projects.map((project) => <li key={project.id}><ProjectCard project={project} heading="h2" /></li>)}
+    </ul>
   );
 }

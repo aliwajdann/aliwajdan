@@ -13,11 +13,6 @@
   --case-glow: 0 0 30px rgba(236, 72, 153, .4);
 }
 
-.case-velano {
-  --case-accent: var(--color-purple-500);
-  --case-glow: 0 0 30px rgba(168, 85, 247, .4);
-}
-
 .case-action,
 .case-border {
   --card-duration: 150ms;

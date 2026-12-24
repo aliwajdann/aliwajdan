@@ -22,8 +22,8 @@ const spaceGrotesk = localFont({
   preload: false,
 });
 export const metadata: Metadata = {
-  title: "Ali Wajdan | Shopify & Web Developer",
-  description: "Ali Wajdan builds Shopify stores, custom websites, and web applications.",
+  title: "Ali Wajdan | Creative Full-Stack & Shopify Developer",
+  description: "Ali Wajdan builds custom full-stack applications and responsive Shopify storefronts from Figma designs.",
 };
 
 export default function RootLayout({

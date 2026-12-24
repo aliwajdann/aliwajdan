@@ -14,9 +14,7 @@ export default function Footer() {
     <footer className="portfolio-footer" id="contact">
       <h2>Let’s talk.</h2>
       <div className="portfolio-footer-actions">
-        <a className="portfolio-button" href="https://instagram.com/byalidev" data-magnetic>
-          <span>Message @byalidev</span>
-        </a>
+        <a className="portfolio-button" href="https://instagram.com/byalidev">Message @byalidev</a>
         <ContactLinks className="portfolio-button" />
         <a className="portfolio-button" {...resume.link}>{resume.label}</a>
       </div>

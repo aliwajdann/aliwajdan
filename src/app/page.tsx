@@ -1,40 +1,30 @@
-import localFont from "next/font/local";
 import Hero from "@/components/hero";
 import About from "@/components/about";
-import Services, { ServicesStrip } from "@/components/services";
+import Services, { ServicesMarquee } from "@/components/services";
 import Projects from "@/components/projects";
+import Experience from "@/components/Experience";
 import Process from "@/components/Process";
 import Tools from "@/components/Tools";
 import FAQ from "@/components/FAQ";
 import Footer, { Closing } from "@/components/Footer";
-import PortfolioMotion from "@/components/PortfolioMotion";
-import "./portfolio-home.css";
-
-
-const anton = localFont({ src: "./fonts/anton.woff2", weight: "400", variable: "--portfolio-display", display: "swap" });
-const instrumentSans = localFont({
-  src: "./fonts/instrumentsans.woff2",
-  weight: "400 700",
-  variable: "--portfolio-body",
-  display: "swap",
-});
+import PortfolioShell from "./portfolio-shell";
 
 export default function Home() {
   return (
-    <div id="portfolio-home" className={`portfolio-home ${anton.variable} ${instrumentSans.variable}`}>
+    <PortfolioShell>
       <Hero />
-      <ServicesStrip />
-      <main>
+      <ServicesMarquee />
+      <main id="main-content" tabIndex={-1}>
+        <Projects />
+        <Experience />
         <About />
         <Services />
-        <Projects />
         <Process />
         <Tools />
         <FAQ />
         <Closing />
       </main>
       <Footer />
-      <PortfolioMotion />
-    </div>
+    </PortfolioShell>
   );
 }

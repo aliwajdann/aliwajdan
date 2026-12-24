@@ -1,3 +1,5 @@
+import { Pause, Play } from "lucide-react";
+
 const services = [
   { title: "Shopify stores", copy: "Custom themes and pages built from your design." },
   { title: "Web apps", copy: "React and Next.js frontends, with Node or Firebase behind them." },
@@ -5,18 +7,27 @@ const services = [
   { title: "Motion", copy: "Scroll animation and 3D with GSAP, Lenis and Three.js." },
 ];
 
-export function ServicesStrip() {
+const marqueeItems = ["SHOPIFY DEVELOPMENT", "CREATIVE DEVELOPMENT", "FULL-STACK ENGINEERING", "E-COMMERCE", "FIGMA TO CODE"];
+
+export function ServicesMarquee() {
   return (
-    <div className="portfolio-strip" aria-hidden="true">
-      <div className="strip-track" data-strip-track>
-        {[0, 1].map((copy) => (
-          <div className="strip-set" key={copy}>
-            {[0, 1].map((repeat) =>
-              services.map(({ title }) => <span key={`${repeat}-${title}`}>{title}</span>)
-            )}
-          </div>
-        ))}
+    <div className="portfolio-strip">
+      <div className="portfolio-strip-window">
+        <div className="portfolio-strip-track">
+          {[false, true].map((duplicate) => (
+            <ul key={String(duplicate)} className="portfolio-strip-group" role="list" aria-hidden={duplicate || undefined}>
+              {marqueeItems.map((item) => (
+                <li key={item}>{item}<span aria-hidden="true">✦</span></li>
+              ))}
+            </ul>
+          ))}
+        </div>
       </div>
+      <label className="portfolio-strip-control">
+        <input type="checkbox" aria-label="Pause marquee" />
+        <Pause size={19} aria-hidden="true" className="marquee-pause-icon" />
+        <Play size={19} aria-hidden="true" className="marquee-play-icon" />
+      </label>
     </div>
   );
 }

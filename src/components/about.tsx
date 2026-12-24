@@ -7,8 +7,7 @@ export default function About() {
     <section className="portfolio-about" aria-labelledby="about-title">
       <div className="about-copy">
         <h2 className="portfolio-title" id="about-title">Who I am</h2>
-        <p className="about-intro">I’m Ali, a frontend developer from Pakistan. I taught myself web development, mostly on YouTube, and I’m studying BS IT at the Virtual University of Pakistan.</p>
-        <p>I’ve worked as a Shopify developer at Volpea Solutions and Tab on Tech.</p>
+        <p className="about-intro">I’m a frontend developer from Pakistan. I taught myself web development and am studying for a BS in Information Technology at the Virtual University of Pakistan.</p>
       </div>
       <div className="about-portrait">
         {portrait ? (

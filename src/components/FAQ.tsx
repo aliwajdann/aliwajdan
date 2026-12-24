@@ -17,7 +17,7 @@ function ProjectSite({ id }: { id: ProjectId }) {
 const faqs = [
   {
     question: "Can you build from my Figma design?",
-    answer: <>Yes. I built <ProjectSite id="mellme" /> from a Figma design on my own.</>,
+    answer: <>Yes. I built <ProjectSite id="mellome" /> from a Figma design on my own.</>,
   },
   {
     question: "Can you improve a store I already have?",
