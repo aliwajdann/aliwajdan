@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
+import { ChevronDown } from "lucide-react";
 import { projects, type ProjectId } from "@/app/lib/projects.mjs";
 
 function ProjectSite({ id }: { id: ProjectId }) {
@@ -42,11 +43,8 @@ function FAQItem({ question, answer }: (typeof faqs)[number]) {
         aria-controls={panelId}
         onClick={() => setOpen((expanded) => !expanded)}
       >
-        <span>
-          <span className="portfolio-faq-marker" aria-hidden="true">
-            <span className="accordion-icon" />
-          </span>{question}
-        </span>
+        <span>{question}</span>
+        <ChevronDown className="accordion-icon" size={17} aria-hidden="true" />
       </button>
       <div id={panelId} className="accordion-panel" data-open={open || undefined} aria-hidden={!open} inert={!open}>
         <div className="accordion-content">

@@ -10,7 +10,7 @@ export default function Process() {
       <h2 className="portfolio-title" id="process-title">How I work</h2>
       <ol className="process-cards">
         {steps.map(({ title, copy }) => (
-          <li className="process-card card-motion card-shadow" key={title}>
+          <li className="process-card" key={title}>
             <h3>{title}</h3>
             <p>{copy}</p>
           </li>

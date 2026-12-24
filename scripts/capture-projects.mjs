@@ -14,7 +14,7 @@ const timeout = 25_000;
 
 async function dismissOverlays(page, waitForConsent = false) {
   const cookieChoice = page.getByRole("button", {
-    name: /^(reject(?: all(?: cookies)?)?|decline(?: all)?|only (?:essential|necessary)(?: cookies)?|(?:alle )?ablehnen|nur notwendige(?: cookies)?|nur essenzielle(?: cookies)?)$/i,
+    name: /^(reject(?: all(?: cookies)?)?|decline(?: all)?|only (?:essential|necessary)(?: cookies)?|(?:alle )?ablehnen|nur notwendige(?: cookies)?|nur essenzielle(?: cookies)?|(?:alles )?weigeren)$/i,
   }).or(page.locator("#shopify-pc__banner__btn-decline"));
   const closePopup = page.getByRole("dialog").getByRole("button", {
     name: /^(close(?: dialog| popup| modal)?|dismiss|no thanks|schließen|nein, danke)$/i,
@@ -72,7 +72,11 @@ async function capture(browser, project, variant) {
       throw new Error(`Public homepage blocked at ${page.url()} (page title: ${title})`);
     }
 
-    await page.waitForLoadState("load", { timeout });
+    try {
+      await page.waitForLoadState("load", { timeout: 5_000 });
+    } catch (error) {
+      if (!(error instanceof errors.TimeoutError)) throw error;
+    }
     await dismissOverlays(page, project.id === "leder-klaus");
     await page.evaluate(() => window.scrollTo({ top: 0, left: 0, behavior: "instant" }));
     await page.waitForFunction(async () => {

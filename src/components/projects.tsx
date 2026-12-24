@@ -6,12 +6,12 @@ import Link from "next/link";
 import { featuredProjects, projectCaptureSize, projectCategories, projectImagePath, projects, type Project } from "@/app/lib/projects.mjs";
 import ProjectSlider from "@/components/ProjectSlider";
 
-export function ProjectPreview({ project, sizes = "(max-width: 767px) 86vw, (max-width: 919px) 42vw, 28vw" }: { project: Project; sizes?: string }) {
+export function ProjectPreview({ project, sizes, full = false }: { project: Project; sizes: string; full?: boolean }) {
   const desktop = projectImagePath(project, "desktop");
   const mobile = projectImagePath(project, "mobile");
-  const hasScreenshots = [desktop, mobile].every((path) => existsSync(join(process.cwd(), "public", path)));
-
-  if (!hasScreenshots) return null;
+  if (!existsSync(join(process.cwd(), "public", desktop))) {
+    return full ? null : <div className="project-screenshot" aria-hidden="true" />;
+  }
 
   const alt = project.screenshotAlt ?? `${project.title} storefront`;
   const desktopSize = projectCaptureSize(project, "desktop");
@@ -20,13 +20,13 @@ export function ProjectPreview({ project, sizes = "(max-width: 767px) 86vw, (max
     src: desktop, alt, ...desktopSize,
     sizes,
   });
-  const { props: mobileImage } = getImageProps({
-    src: mobile, alt, ...mobileSize, sizes: "(max-width: 400px) 36vw, 145px",
-  });
+  const mobileImage = full && existsSync(join(process.cwd(), "public", mobile))
+    ? getImageProps({ src: mobile, alt, ...mobileSize, sizes: "(max-width: 360px) 90vw, 320px" }).props
+    : null;
 
   return (
-    <picture className="project-screenshot">
-      <source media="(max-width: 767px)" srcSet={mobileImage.srcSet} sizes={mobileImage.sizes} {...mobileSize} />
+    <picture className={full ? "project-screenshot-full" : "project-screenshot"}>
+      {mobileImage && <source media="(max-width: 767px)" srcSet={mobileImage.srcSet} sizes={mobileImage.sizes} {...mobileSize} />}
       <img {...desktopImage} alt={alt} draggable={false} />
     </picture>
   );
@@ -34,26 +34,27 @@ export function ProjectPreview({ project, sizes = "(max-width: 767px) 86vw, (max
 
 function ProjectCard({ project, heading: Heading }: { project: Project; heading: "h2" | "h3" }) {
   const { id, title, category, description, url, caseStudy } = project;
+  const sizes = Heading === "h2"
+    ? "(max-width: 519px) 90vw, (max-width: 919px) 42vw, (max-width: 1440px) 28vw, 400px"
+    : "(max-width: 767px) 83vw, (max-width: 1440px) 28vw, 400px";
 
   return (
     <article className={`project-card project-${id}`} aria-labelledby={`${id}-title`}>
+      <ProjectPreview project={project} sizes={sizes} />
       <div className="project-card-heading">
         <p className="project-category">{projectCategories[category]}</p>
         <Heading id={`${id}-title`}>{title}</Heading>
       </div>
-      <ProjectPreview project={project} />
-      <div className="project-card-body">
-        <p>{description}</p>
-        <div className="project-card-actions">
-          <a className="project-action" href={url} target="_blank" rel="noopener noreferrer" aria-label={`Visit ${title} (opens in a new tab)`}>
-            Visit {title} <ArrowUpRight size={18} aria-hidden="true" />
-          </a>
-          {caseStudy && (
-            <Link className="project-action" href={caseStudy} aria-label={`Case study for ${title}`}>
-              Case study <ArrowRight size={18} aria-hidden="true" />
-            </Link>
-          )}
-        </div>
+      <p className="project-description">{description}</p>
+      <div className="project-card-actions">
+        <a className="project-action" href={url} target="_blank" rel="noopener noreferrer" aria-label={`Visit ${title} (opens in a new tab)`}>
+          Visit {title} <ArrowUpRight size={16} aria-hidden="true" />
+        </a>
+        {caseStudy && (
+          <Link className="project-action" href={caseStudy} aria-label={`Case study for ${title}`}>
+            Case study <ArrowRight size={16} aria-hidden="true" />
+          </Link>
+        )}
       </div>
     </article>
   );

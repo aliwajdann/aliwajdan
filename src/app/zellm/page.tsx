@@ -28,7 +28,7 @@ export default function ZellmPage() {
           </a>
         </div>
         <div className="project-detail-preview">
-          <ProjectPreview project={zellm} sizes="(max-width: 1100px) 90vw, 960px" />
+          <ProjectPreview project={zellm} sizes="(max-width: 960px) 90vw, 864px" full />
         </div>
         <section className="project-detail-copy" aria-labelledby="zellm-build">
           <h2 id="zellm-build">What I built</h2>

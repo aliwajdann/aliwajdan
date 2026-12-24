@@ -75,6 +75,7 @@ export const projects = /** @type {const} */ ([
     category: "shopify",
     description: "Developed responsive Shopify components and custom sections with Liquid, JavaScript, CSS and Metaobjects.",
     url: "https://poraenco.nl/",
+    screenshotAlt: "Pora & Co Shopify storefront",
   },
 ]);
 

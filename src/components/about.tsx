@@ -10,11 +10,7 @@ export default function About() {
         <p className="about-intro">I’m a frontend developer from Pakistan. I taught myself web development and am studying for a BS in Information Technology at the Virtual University of Pakistan.</p>
       </div>
       <div className="about-portrait">
-        {portrait ? (
-          <Image src={portrait} alt="Ali" fill sizes="(max-width: 488px) 90vw, 440px" />
-        ) : (
-          <span>Your photo</span>
-        )}
+        <Image src={portrait} alt="Ali" fill sizes="(max-width: 767px) 220px, (max-width: 1024px) 31vw, 324px" />
       </div>
     </section>
   );

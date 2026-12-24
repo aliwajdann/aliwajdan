@@ -1,227 +1,116 @@
-import "../legacy-utilities.css";
-import type { ReactNode } from 'react';
-import Link from 'next/link';
-import { ArrowLeft, Sparkles, Code2, Layout, Monitor, Cpu, ExternalLink, TrendingUp, Users, Award } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import Link from "next/link";
+import type { ReactNode } from "react";
+import PortfolioShell from "@/app/portfolio-shell";
+import Footer from "@/components/Footer";
+import PortfolioNav from "@/components/PortfolioNav";
+
+const details = [
+  { label: "Timeline", value: "1 Week" },
+  { label: "My Role", value: "Designer & Dev" },
+  { label: "Type", value: "Personal Project" },
+  { label: "Focus", value: "UX & Performance" },
+];
+
+const features = [
+  { title: "Custom Branding", description: "Custom UI with gradients, glass effects, and motion to match personal branding" },
+  { title: "Instant Clarity", description: "Hero section with instant clarity: who I am, what I do, what I offer" },
+  { title: "Performance First", description: "Performance-optimized Next.js pages with lazy loading + smooth transitions" },
+  { title: "Smart Structure", description: "Structured sections: Projects, Skills, Tools, Highlights, Stats" },
+  { title: "Professional Extras", description: "Resume download + preview functionality for easy hiring" },
+];
+
+const results = [
+  { label: "More Leads", value: "60%" },
+  { label: "Monthly Views", value: "5k+" },
+  { label: "Recognition", value: "Top 10%" },
+];
+
+const designDecisions = [
+  { title: "Visual Hierarchy", description: "Every section is designed to guide the eye naturally. From hero to contact, the flow tells a story that builds trust and showcases expertise progressively." },
+  { title: "Performance Focus", description: "Lazy loading, optimized images, and efficient animations ensure lightning-fast load times. First impressions matter, and speed is part of the experience." },
+];
+
+function CaseSection({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <section className="portfolio-case-section">
+      <h2>{title}</h2>
+      {children}
+    </section>
+  );
+}
+
+function CaseCards({ items }: { items: readonly { title: string; description: string }[] }) {
+  return (
+    <div className="portfolio-case-cards">
+      {items.map(({ title, description }) => (
+        <div className="process-card" key={title}>
+          <h3>{title}</h3>
+          <p>{description}</p>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function CaseFacts({ items }: { items: readonly { label: string; value: string }[] }) {
+  return (
+    <dl className="portfolio-case-facts">
+      {items.map(({ label, value }) => (
+        <div className="process-card" key={label}>
+          <dt>{label}</dt>
+          <dd>{value}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
 
 export default function PortfolioCaseStudy() {
-  const features = [
-    { icon: Sparkles, title: 'Custom Branding', desc: 'Custom UI with gradients, glass effects, and motion to match personal branding' },
-    { icon: Monitor, title: 'Instant Clarity', desc: 'Hero section with instant clarity: who I am, what I do, what I offer' },
-    { icon: Code2, title: 'Performance First', desc: 'Performance-optimized Next.js pages with lazy loading + smooth transitions' },
-    { icon: Layout, title: 'Smart Structure', desc: 'Structured sections: Projects, Skills, Tools, Highlights, Stats' },
-    { icon: Cpu, title: 'Professional Extras', desc: 'Resume download + preview functionality for easy hiring' }
-  ];
-
-  const stats = [
-    { icon: TrendingUp, value: '60%', label: 'More Leads' },
-    { icon: Users, value: '5k+', label: 'Monthly Views' },
-    { icon: Award, value: 'Top 10%', label: 'Recognition' }
-  ];
-
   return (
-    <div id="case-study" className="case-portfolio min-h-screen bg-slate-950 relative overflow-hidden">
-      {/* Background Elements */}
-      <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute top-1/4 -left-48 w-96 h-96 bg-pink-500/10 rounded-full blur-3xl" />
-        <div className="absolute bottom-1/4 -right-48 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl" />
-        <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_60%_at_50%_50%,black,transparent)]" />
-      </div>
-
-      <div className="relative z-10 container mx-auto px-4 sm:px-6 py-12 sm:py-20">
-        {/* Back Button */}
-        <Link
-          href="/#projects"
-          prefetch={false}
-          className="inline-flex items-center gap-2 text-sm text-slate-400 hover:text-white transition-all hover:gap-3 mb-8 sm:mb-12"
-        >
-          <ArrowLeft className="w-4 h-4" />
-          Back to Projects
-        </Link>
-
-        {/* Header Section */}
-        <div className="max-w-5xl mx-auto mb-12 sm:mb-16">
-          {/* Category Badge */}
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-pink-500/10 border border-pink-500/20 backdrop-blur-sm mb-6">
-            <Sparkles className="w-4 h-4 text-pink-400" />
-            <span className="text-sm text-pink-300 font-medium">Personal Branding</span>
-          </div>
-
-          <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold text-white mb-6">
-            <span className="bg-gradient-to-r from-pink-400 to-purple-400 bg-clip-text text-transparent">
-              Personal Portfolio
-            </span>
-            <br />
-            Modern Developer Identity
-          </h1>
-
-          <p className="text-lg sm:text-xl text-slate-400 leading-relaxed mb-8">
-            A sleek, responsive portfolio designed to represent my skills, projects, and personality. 
-            It focuses on performance, clarity, and visual storytelling—helping clients understand my expertise instantly.
-          </p>
-
-          {/* Action Buttons */}
-          <div className="flex flex-wrap justify-center gap-4 w-full">
-            <Link
-              href="/"
-              prefetch={false}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="case-action card-motion card-shadow text-center px-6 py-3 bg-gradient-to-r from-pink-600 to-purple-600 rounded-lg font-medium text-white flex items-center gap-2"
-            >
-              View Live Site
-              <ExternalLink className="card-motion-icon w-4 h-4" />
+    <PortfolioShell>
+      <header className="project-catalog-header"><PortfolioNav page="project" /></header>
+      <main id="main-content" className="project-catalog" tabIndex={-1}>
+        <article id="case-study" className="portfolio-case">
+          <Link href="/#projects" prefetch={false} className="project-back-link">
+            <ArrowLeft size={16} aria-hidden="true" /> Back to Projects
+          </Link>
+          <p className="project-category">Personal Branding</p>
+          <h1 className="portfolio-title">Personal Portfolio</h1>
+          <p className="portfolio-case-subtitle">Modern Developer Identity</p>
+          <div className="project-detail-intro">
+            <p>A sleek, responsive portfolio designed to represent my skills, projects, and personality. It focuses on performance, clarity, and visual storytelling—helping clients understand my expertise instantly.</p>
+            <Link href="/" prefetch={false} target="_blank" rel="noopener noreferrer" className="portfolio-button portfolio-button-light">
+              View Live Site <ArrowUpRight size={16} aria-hidden="true" />
             </Link>
           </div>
-        </div>
 
-        {/* Key Details Grid */}
-        <div className="max-w-5xl mx-auto grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-16">
-          <DetailCard title="Timeline" value="1 Week" />
-          <DetailCard title="My Role" value="Designer & Dev" />
-          <DetailCard title="Type" value="Personal Project" />
-          <DetailCard title="Focus" value="UX & Performance" />
-        </div>
-
-        {/* Project Image Placeholder */}
-        {/* <div className="max-w-5xl mx-auto mb-16">
-          <div className="relative aspect-video rounded-3xl overflow-hidden border border-slate-800 bg-slate-900">
-            <div className="absolute inset-0 bg-gradient-to-br from-pink-600/20 to-purple-600/20" />
-            <div className="absolute inset-0 flex items-center justify-center">
-              <div className="text-center">
-                <Monitor className="w-20 h-20 text-pink-400 mx-auto mb-4" />
-                <p className="text-slate-400">Project Screenshot</p>
-              </div>
-            </div>
-          </div>
-        </div> */}
-
-        {/* Tech Stack */}
-        <div className="max-w-5xl mx-auto mb-16">
-          <h3 className="text-2xl font-bold text-white mb-6">Tech Stack</h3>
-          <div className="flex flex-wrap gap-3">
-            {['Next.js', 'TypeScript', 'Tailwind CSS', 'Framer Motion', 'React Hooks'].map((tech, i) => (
-              <span
-                key={i}
-                className="case-border card-motion card-accent card-motion-tint-only px-4 py-2 bg-slate-900/50 border rounded-lg text-sm text-slate-300"
-              >
-                {tech}
-              </span>
-            ))}
-          </div>
-        </div>
-
-        {/* The Problem */}
-        <Section title="The Problem">
-          <p className="text-slate-400 leading-relaxed text-base sm:text-lg">
-            I needed a portfolio that looked modern, clean, and professional—without feeling generic. 
-            Something that reflects who I am, shows real projects, and convinces a client or recruiter in 10 seconds. 
-            It had to stand out in a sea of cookie-cutter portfolios while remaining accessible and fast.
-          </p>
-        </Section>
-
-        {/* The Solution */}
-        <Section title="The Solution">
-          <div className="grid md:grid-cols-2 gap-6">
-            {features.map((feature, i) => {
-              const Icon = feature.icon;
-              return (
-                <div
-                  key={i}
-                  className="case-feature case-border card-motion card-accent p-6 rounded-2xl bg-slate-900/50 border"
-                >
-                  <div className="card-motion-icon inline-flex p-3 rounded-xl bg-gradient-to-br from-pink-600 to-purple-600 mb-4">
-                    <Icon className="w-5 h-5 text-white" />
-                  </div>
-                  <h4 className="text-lg font-bold text-white mb-2">{feature.title}</h4>
-                  <p className="text-sm text-slate-400 leading-relaxed">{feature.desc}</p>
-                </div>
-              );
-            })}
-          </div>
-        </Section>
-
-        {/* Results */}
-        <Section title="Outcome & Impact">
-          {/* Stats */}
-          <div className="grid grid-cols-3 gap-4 mb-8">
-            {stats.map((stat, i) => {
-              const Icon = stat.icon;
-              return (
-                <div
-                  key={i}
-                  className="case-border card-motion card-accent card-motion-tint-only p-6 rounded-2xl bg-slate-900/50 border text-center"
-                >
-                  <Icon className="w-8 h-8 text-pink-400 mx-auto mb-3" />
-                  <div className="text-3xl font-bold text-white mb-1">{stat.value}</div>
-                  <div className="text-sm text-slate-400">{stat.label}</div>
-                </div>
-              );
-            })}
-          </div>
-
-          <p className="text-slate-400 leading-relaxed text-base sm:text-lg">
-            The portfolio helped me position myself as a professional developer. It is fast, modern, and 
-            immediately communicates my value. It also increased confidence while applying for jobs and talking 
-            to clients. The clean design and smooth animations create a memorable first impression that sets me 
-            apart from the competition.
-          </p>
-        </Section>
-
-        {/* Key Features Highlight */}
-        <Section title="Design Decisions">
-          <div className="grid sm:grid-cols-2 gap-6">
-            <div className="p-6 rounded-2xl bg-gradient-to-br from-pink-600/10 to-purple-600/10 border border-pink-500/20">
-              <h4 className="text-lg font-bold text-white mb-3">Visual Hierarchy</h4>
-              <p className="text-sm text-slate-400 leading-relaxed">
-                Every section is designed to guide the eye naturally. From hero to contact, the flow tells a story 
-                that builds trust and showcases expertise progressively.
-              </p>
-            </div>
-            <div className="p-6 rounded-2xl bg-gradient-to-br from-purple-600/10 to-pink-600/10 border border-purple-500/20">
-              <h4 className="text-lg font-bold text-white mb-3">Performance Focus</h4>
-              <p className="text-sm text-slate-400 leading-relaxed">
-                Lazy loading, optimized images, and efficient animations ensure lightning-fast load times. 
-                First impressions matter, and speed is part of the experience.
-              </p>
-            </div>
-          </div>
-        </Section>
-
-        {/* CTA */}
-        <div className="max-w-5xl mx-auto text-center mt-16">
-          <div className="p-8 rounded-3xl bg-gradient-to-r from-pink-600/10 to-purple-600/10 border border-pink-500/20">
-            <h3 className="text-2xl font-bold text-white mb-4">Need a portfolio that stands out?</h3>
-            <p className="text-slate-400 mb-6">Let me help you build your digital identity.</p>
-            <Link
-              href="/#contact"
-              prefetch={false}
-              className="case-action card-motion card-shadow inline-block px-8 py-4 bg-gradient-to-r from-pink-600 to-purple-600 rounded-full font-semibold text-white"
-            >
-              Get in Touch
-            </Link>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function DetailCard({ title, value }: { title: string; value: string }) {
-  return (
-    <div className="card-motion card-motion-tint-only p-6 rounded-2xl bg-slate-900/50 border border-slate-800">
-      <p className="text-xs uppercase text-slate-500 mb-2 tracking-wider">{title}</p>
-      <p className="text-lg font-bold text-white">{value}</p>
-    </div>
-  );
-}
-
-function Section({ title, children }: { title: string; children: ReactNode }) {
-  return (
-    <div className="max-w-5xl mx-auto mb-16">
-      <h2 className="text-3xl font-bold bg-gradient-to-r from-pink-400 to-purple-400 bg-clip-text text-transparent mb-6">
-        {title}
-      </h2>
-      {children}
-    </div>
+          <CaseFacts items={details} />
+          <CaseSection title="Tech Stack">
+            <ul className="tool-list">
+              {["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion", "React Hooks"].map((tech) => <li key={tech}>{tech}</li>)}
+            </ul>
+          </CaseSection>
+          <CaseSection title="The Problem">
+            <p>I needed a portfolio that looked modern, clean, and professional—without feeling generic. Something that reflects who I am, shows real projects, and convinces a client or recruiter in 10 seconds. It had to stand out in a sea of cookie-cutter portfolios while remaining accessible and fast.</p>
+          </CaseSection>
+          <CaseSection title="The Solution">
+            <CaseCards items={features} />
+          </CaseSection>
+          <CaseSection title="Outcome & Impact">
+            <CaseFacts items={results} />
+            <p>The portfolio helped me position myself as a professional developer. It is fast, modern, and immediately communicates my value. It also increased confidence while applying for jobs and talking to clients. The clean design and smooth animations create a memorable first impression that sets me apart from the competition.</p>
+          </CaseSection>
+          <CaseSection title="Design Decisions">
+            <CaseCards items={designDecisions} />
+          </CaseSection>
+          <CaseSection title="Need a portfolio that stands out?">
+            <p>Let me help you build your digital identity.</p>
+            <Link href="/#contact" prefetch={false} className="portfolio-button portfolio-button-light">Get in Touch</Link>
+          </CaseSection>
+        </article>
+      </main>
+      <Footer />
+    </PortfolioShell>
   );
 }

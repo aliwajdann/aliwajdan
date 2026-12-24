@@ -12,7 +12,7 @@ export function Closing() {
 export default function Footer() {
   return (
     <footer className="portfolio-footer" id="contact">
-      <h2>Let’s talk.</h2>
+      <h2 className="portfolio-title">Let’s talk.</h2>
       <div className="portfolio-footer-actions">
         <a className="portfolio-button" href="https://instagram.com/byalidev">Message @byalidev</a>
         <ContactLinks className="portfolio-button" />
