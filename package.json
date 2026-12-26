@@ -11,29 +11,21 @@
     "capture": "node scripts/capture-projects.mjs"
   },
   "dependencies": {
-    "clsx": "^2.1.1",
-    "gsap": "^3.14.2",
     "lucide-react": "^0.511.0",
-    "next": "^16.0.7",
-    "nodemailer": "^7.0.11",
+    "next": "^16.5.3",
+    "nodemailer": "^11.4.0",
     "react": "^19.1.0",
-    "react-dom": "^19.1.0",
-    "tailwind-merge": "^3.5.0",
-    "three": "^0.181.2"
+    "react-dom": "^19.1.0"
   },
   "devDependencies": {
-    "@eslint/eslintrc": "^3",
-    "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
-    "@types/nodemailer": "^7.0.4",
+    "@types/nodemailer": "^8.0.2",
     "@types/react": "^19.1.6",
     "@types/react-dom": "^19",
-    "@types/three": "^0.181.0",
     "eslint": "^9",
-    "eslint-config-next": "15.3.2",
+    "eslint-config-next": "^16.5.3",
     "playwright": "^1.66.0",
-    "sharp": "0.34.5",
-    "tailwindcss": "^4",
+    "sharp": "^0.35.6",
     "typescript": "^5"
   }
 }

@@ -1,32 +1,38 @@
-import { Pause, Play } from "lucide-react";
+import { Pause, Play, Plus } from "lucide-react";
 
 const services = [
-  { title: "Shopify stores", copy: "Custom themes and pages built from your design." },
-  { title: "Web apps", copy: "React and Next.js frontends, with Node or Firebase behind them." },
-  { title: "Conversion fixes", copy: "Cleaner interfaces and fewer steps between a visitor and an order." },
-  { title: "Motion", copy: "Scroll animation and 3D with GSAP, Lenis and Three.js." },
+  { title: "Shopify Development", copy: "Custom Shopify storefronts, theme customization, sections and features built around your brand." },
+  { title: "Custom Websites", copy: "Fast, responsive websites and web applications built with React and Next.js." },
+  { title: "Figma to Code", copy: "Pixel-perfect implementation of your designs with careful attention to every screen size." },
+  { title: "E-commerce Development", copy: "Shopping experiences with custom functionality, checkout flows and management dashboards." },
+  { title: "CRO & Store Improvements", copy: "Improving storefront usability, product pages and the customer journey." },
 ];
 
-const marqueeItems = ["SHOPIFY DEVELOPMENT", "CREATIVE DEVELOPMENT", "FULL-STACK ENGINEERING", "E-COMMERCE", "FIGMA TO CODE"];
+const strips = [
+  ["Shopify Development", "Custom Websites", "E-commerce", "Figma to Code", "Landing Pages", "Creative Development"],
+  ["Next.js", "React.js", "TypeScript", "Tailwind CSS", "Shopify Liquid", "Firebase", "JavaScript", "GSAP"],
+];
 
 export function ServicesMarquee() {
   return (
-    <div className="portfolio-strip">
-      <div className="portfolio-strip-window">
-        <div className="portfolio-strip-track">
-          {[false, true].map((duplicate) => (
-            <ul key={String(duplicate)} className="portfolio-strip-group" role="list" aria-hidden={duplicate || undefined}>
-              {marqueeItems.map((item) => (
-                <li key={item}>{item}<span aria-hidden="true">✦</span></li>
-              ))}
-            </ul>
-          ))}
+    <div className="portfolio-marquees">
+      {strips.map((items, strip) => (
+        <div key={items[0]} className={`marquee marquee-${strip === 0 ? "green" : "blue"}`}>
+          <div className="marquee-track">
+            {[0, 1].map((group) => (
+              <ul key={group} className="marquee-group" aria-hidden={group > 0 || undefined}>
+                {[0, 1].flatMap((repeat) => items.map((item) => (
+                  <li key={`${repeat}-${item}`} aria-hidden={repeat > 0 || undefined}>{item}<span aria-hidden="true">✦</span></li>
+                )))}
+              </ul>
+            ))}
+          </div>
         </div>
-      </div>
-      <label className="portfolio-strip-control">
-        <input type="checkbox" aria-label="Pause marquee" />
-        <Pause size={19} aria-hidden="true" className="marquee-pause-icon" />
-        <Play size={19} aria-hidden="true" className="marquee-play-icon" />
+      ))}
+      <label className="marquee-control" title="Pause or play the marquee">
+        <input type="checkbox" aria-label="Pause marquee motion" />
+        <Pause size={14} aria-hidden="true" />
+        <Play size={14} aria-hidden="true" />
       </label>
     </div>
   );
@@ -35,14 +41,20 @@ export function ServicesMarquee() {
 export default function Services() {
   return (
     <section id="services" className="portfolio-services" aria-labelledby="services-title">
-      <h2 id="services-title" className="portfolio-title">What I do</h2>
-      <div>
-        {services.map(({ title, copy }) => (
-          <div key={title} className="service-row">
-            <h3>{title}</h3>
-            <p>{copy}</p>
-          </div>
-        ))}
+      <div className="section-inner services-layout">
+        <h2 id="services-title" className="portfolio-title">What I<br />do best.</h2>
+        <div className="service-list">
+          {services.map(({ title, copy }, index) => (
+            <details name="services" key={title} className="service-row portfolio-disclosure" open={index === 0 || undefined}>
+              <summary>
+                <span className="service-index" aria-hidden="true">{String(index + 1).padStart(2, "0")} /</span>
+                <h3>{title}</h3>
+                <span className="service-icon"><Plus size={20} aria-hidden="true" /></span>
+              </summary>
+              <p>{copy}</p>
+            </details>
+          ))}
+        </div>
       </div>
     </section>
   );

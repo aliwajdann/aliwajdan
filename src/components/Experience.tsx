@@ -1,7 +1,9 @@
+import { Plus } from "lucide-react";
+
 export default function Experience() {
   return (
-    <section className="portfolio-experience" id="experience" aria-labelledby="experience-title">
-      <h2 className="portfolio-title" id="experience-title">Experience</h2>
+    <details className="portfolio-experience portfolio-disclosure" id="experience">
+      <summary>Work experience <Plus size={20} aria-hidden="true" /></summary>
       <ol className="experience-list" role="list">
         <li className="experience-entry">
           <p className="experience-dates">
@@ -30,6 +32,6 @@ export default function Experience() {
           </div>
         </li>
       </ol>
-    </section>
+    </details>
   );
 }

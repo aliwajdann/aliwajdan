@@ -1,33 +1,37 @@
 import Image from "next/image";
-import { ArrowDownRight, Download } from "lucide-react";
-import { resume } from "@/app/lib/contact";
-import PortfolioNav from "@/components/PortfolioNav";
+import portrait from "@/app/hero-portrait.png";
+import { projectImagePath, zellm } from "@/app/lib/projects.mjs";
+import HeroButton from "@/components/HeroButton";
+import { CursorSticker, MakerBadge, OrbitSticker } from "@/components/Stickers";
 
 export default function Hero() {
   return (
-    <header className="portfolio-hero" id="top">
-      <PortfolioNav />
+    <section className="portfolio-hero" aria-labelledby="hero-title">
       <div className="hero-composition">
         <div className="hero-identity">
-          <p className="hero-name">Ali Wajdan</p>
-          <h1 className="hero-title">
-            <span>Creative</span>{" "}
-            <span>Full-Stack &amp;</span>{" "}
-            <span className="hero-title-specialty"><span>Shopify</span>{" "}<span>Developer</span></span>
+          <p className="sticker-label hero-label">For ambitious brands</p>
+          <h1 className="hero-title" id="hero-title">
+            <span><span>Good products</span></span>{" "}
+            <span><span>deserve better</span></span>{" "}
+            <span><span>websites.</span></span>
           </h1>
         </div>
-        <figure className="hero-art" aria-hidden="true">
-          <Image src="/portfolio-ring.svg" alt="" width={640} height={640} loading="eager" unoptimized />
-        </figure>
-        <div className="hero-actions">
-          <a className="portfolio-button hero-button hero-button-primary" href="#projects">
-            Explore My Work <ArrowDownRight size={20} aria-hidden="true" />
-          </a>
-          <a className="portfolio-button hero-button hero-button-secondary" {...resume.link}>
-            Download Résumé <Download size={19} aria-hidden="true" />
-          </a>
+        <div className="hero-copy">
+          <p>I’m Ali, a creative developer building custom websites and Shopify stores that look good, work beautifully, and help businesses grow.</p>
+          <HeroButton />
+        </div>
+        <div className="hero-art">
+          <figure className="hero-portrait">
+            <Image src={portrait} alt="Ali Wajdan" fill sizes="(max-width: 680px) 32vw, (max-width: 1024px) 18vw, 216px" loading="eager" />
+            <OrbitSticker className="hero-orbit" />
+          </figure>
+          <figure className="hero-store">
+            <Image src={projectImagePath(zellm, "desktop")} alt="A preview of Ali’s Zellm storefront" fill sizes="(max-width: 680px) 41vw, (max-width: 1024px) 22vw, 252px" loading="eager" />
+            <MakerBadge />
+            <CursorSticker />
+          </figure>
         </div>
       </div>
-    </header>
+    </section>
   );
 }

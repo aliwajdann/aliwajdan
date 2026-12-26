@@ -1,28 +1,23 @@
+import PortfolioShell from "./portfolio-shell";
+import PortfolioNav from "@/components/PortfolioNav";
 import Hero from "@/components/hero";
 import About from "@/components/about";
 import Services, { ServicesMarquee } from "@/components/services";
 import Projects from "@/components/projects";
-import Experience from "@/components/Experience";
-import Process from "@/components/Process";
-import Tools from "@/components/Tools";
-import FAQ from "@/components/FAQ";
-import Footer, { Closing } from "@/components/Footer";
-import PortfolioShell from "./portfolio-shell";
+import Footer from "@/components/Footer";
+
+export const metadata = { alternates: { canonical: "/" } };
 
 export default function Home() {
   return (
     <PortfolioShell>
-      <Hero />
-      <ServicesMarquee />
+      <header id="top"><PortfolioNav /></header>
       <main id="main-content" tabIndex={-1}>
+        <Hero />
+        <ServicesMarquee />
         <Projects />
-        <Experience />
-        <About />
         <Services />
-        <Process />
-        <Tools />
-        <FAQ />
-        <Closing />
+        <About />
       </main>
       <Footer />
     </PortfolioShell>

@@ -1,44 +1,51 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
-import { hasLiteHardware } from "./lib/motion";
+import { projectImagePath, zellm } from "./lib/projects.mjs";
 import "./globals.css";
 
-// CSS handles the media queries. This sets the hardware flag before the first paint.
-const detectLiteHardware = `if ((${hasLiteHardware.toString()})(navigator)) document.documentElement.setAttribute("data-lite-hardware", "");`;
+const anton = localFont({
+  src: "./fonts/anton.woff2",
+  weight: "400",
+  variable: "--font-display",
+  display: "swap",
+});
 
-const inter = localFont({
-  src: "./fonts/inter.woff2",
+const instrumentSans = localFont({
+  src: "./fonts/instrumentsans.woff2",
   weight: "400 700",
-  variable: "--font-body",
+  variable: "--font-text",
   display: "swap",
-  preload: false,
 });
 
-const spaceGrotesk = localFont({
-  src: "./fonts/spacegrotesk.woff2",
-  weight: "600 700",
-  variable: "--font-heading",
-  display: "swap",
-  preload: false,
-});
-export const metadata: Metadata = {
-  title: "Ali Wajdan | Creative Full-Stack & Shopify Developer",
-  description: "Ali Wajdan builds custom full-stack applications and responsive Shopify storefronts from Figma designs.",
+const title = "Ali Wajdan | Creative Web & Shopify Developer";
+const description = "Ali Wajdan builds custom websites and Shopify storefronts for ambitious brands. Explore selected e-commerce work or get in touch about your project.";
+const socialImage = {
+  url: projectImagePath(zellm, "desktop"),
+  width: 2160,
+  height: 1500,
+  alt: "Zellm, a custom jewelry storefront built by Ali Wajdan",
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export const metadata: Metadata = {
+  metadataBase: new URL("https://aliwajdan.vercel.app"),
+  title: { default: title, template: "%s | Ali Wajdan" },
+  description,
+  authors: [{ name: "Ali Wajdan" }],
+  creator: "@byalidev",
+  openGraph: {
+    title,
+    description,
+    type: "website",
+    siteName: "Ali Wajdan",
+    images: [socialImage],
+  },
+  twitter: { card: "summary_large_image", title, description, images: [socialImage] },
+};
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: detectLiteHardware }} />
-      </head>
-      <body className={`${inter.variable} ${spaceGrotesk.variable}`}>
-        {children}
-      </body>
+    <html lang="en" data-scroll-behavior="smooth">
+      <body className={`${anton.variable} ${instrumentSans.variable}`}>{children}</body>
     </html>
   );
 }
