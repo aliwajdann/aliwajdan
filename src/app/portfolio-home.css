@@ -464,8 +464,12 @@
 .contact-form textarea { resize: vertical; }
 .contact-form .portfolio-button { margin-block: 5px; box-shadow: 3px 4px 0 var(--ink); }
 .contact-form .portfolio-button:focus-visible { outline-color: var(--ink); }
-.form-feedback { background: var(--green); padding: 9px; }
-.form-error { background: #ffd1ce; }
+.contact-announcement { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.form-feedback { padding: 9px 11px; border: 1px solid; border-radius: 5px; }
+.form-success { display: flex; align-items: center; gap: 8px; background: #e2f6e9; border-color: #659477; }
+.form-success svg { flex: none; }
+.form-error { background: #ffd1ce; border-color: #a0605c; }
+.form-error a { text-decoration: underline; text-underline-offset: 3px; }
 
 .project-catalog { padding: clamp(32px, 5vw, 80px) var(--gutter) var(--section-space); }
 .project-back-link { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; font-weight: 700; text-underline-offset: .24em; margin-bottom: 12px; }

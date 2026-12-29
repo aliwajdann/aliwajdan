@@ -3,34 +3,83 @@
 import { ArrowUpRight, Check, Copy, X } from "lucide-react";
 import { useRef, useState, type FormEvent } from "react";
 import { contact } from "@/app/lib/contact";
+import { contactLimits, validateContactFields, type ContactFields } from "@/app/lib/contact-fields";
 
-type FormState = "idle" | "sending" | "sent" | "error";
+type FormState = { status: "idle" | "sending" | "sent" }
+  | { status: "error"; message: string; field?: keyof ContactFields };
 
 export default function Contact() {
   const dialog = useRef<HTMLDialogElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
-  const [status, setStatus] = useState<FormState>("idle");
+  const sending = useRef(false);
+  const [formState, setFormState] = useState<FormState>({ status: "idle" });
   const [copyStatus, setCopyStatus] = useState("");
+  const { status } = formState;
+  const invalidField = status === "error" ? formState.field : undefined;
+
+  function fieldFeedback(field: keyof ContactFields) {
+    return invalidField === field ? { "aria-invalid": true, "aria-describedby": "contact-form-error" } : {};
+  }
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (status === "sending") return;
+    if (sending.current) return;
 
     const form = event.currentTarget;
     const data = Object.fromEntries(new FormData(form));
-    setStatus("sending");
+    const validation = validateContactFields(data);
+    if (!("fields" in validation)) {
+      setFormState({ status: "error", ...validation });
+      (form.elements.namedItem(validation.field) as HTMLElement | null)?.focus();
+      return;
+    }
+    if (data.botcheck) {
+      setFormState({ status: "error", message: "Your inquiry couldn’t be submitted. Please try again," });
+      return;
+    }
+
+    const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY?.trim();
+    if (!accessKey) {
+      setFormState({ status: "error", message: "The contact form is temporarily unavailable. Please try again later," });
+      return;
+    }
+
+    sending.current = true;
+    setFormState({ status: "sending" });
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 20000);
 
     try {
-      const response = await fetch("/api/contact", {
+      const { name, email, subject: projectType, message } = validation.fields;
+      const response = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          access_key: accessKey,
+          subject: "New Portfolio Inquiry — Ali Wajdan",
+          name,
+          email,
+          replyto: email,
+          "Project type": projectType,
+          message,
+          botcheck: false,
+        }),
+        redirect: "error",
+        signal: controller.signal,
       });
-      if (!response.ok) throw new Error("Unable to send inquiry");
+      if (response.status === 429) {
+        setFormState({ status: "error", message: "Too many attempts. Wait a few minutes and try again," });
+        return;
+      }
+      const result = response.ok ? await response.json() : null;
+      if (result?.success !== true) throw new Error("Unable to send inquiry");
       form.reset();
-      setStatus("sent");
+      setFormState({ status: "sent" });
     } catch {
-      setStatus("error");
+      setFormState({ status: "error", message: "I couldn’t confirm that your inquiry was sent. Please try again," });
+    } finally {
+      window.clearTimeout(timeout);
+      sending.current = false;
     }
   }
 
@@ -65,14 +114,22 @@ export default function Contact() {
             <h2 id="contact-dialog-title">Start a project</h2>
             <button className="dialog-close" type="button" aria-label="Close contact form" onClick={() => dialog.current?.close()}><X size={22} aria-hidden="true" /></button>
           </div>
-          <form className="contact-form" onSubmit={submit} aria-busy={status === "sending"}>
-            <label>Name<input required name="name" autoComplete="name" maxLength={120} placeholder="Your name" autoFocus /></label>
-            <label>Email<input required name="email" type="email" autoComplete="email" maxLength={254} placeholder="you@company.com" /></label>
-            <label>Project type<input required name="subject" maxLength={150} placeholder="Shopify store, custom website…" /></label>
-            <label>Project details<textarea required name="message" rows={4} maxLength={5000} placeholder="Tell me what you’d like to build." /></label>
-            {status === "sent" && <p className="form-feedback" role="status">Thanks, I received your inquiry.</p>}
-            {status === "error" && <p className="form-feedback form-error" role="alert">Your message couldn’t be sent. Please try again or <a href={contact.email.link.href}>email me directly</a>.</p>}
-            <button className="portfolio-button" disabled={status === "sending"}>{status === "sending" ? "Sending…" : "Send inquiry"} <ArrowUpRight size={18} aria-hidden="true" /></button>
+          <form className="contact-form" onSubmit={submit} onInput={() => {
+            if (status === "error" || status === "sent") setFormState({ status: "idle" });
+          }}>
+            <label>Name<input required name="name" autoComplete="name" maxLength={contactLimits.name} placeholder="Your name" autoFocus readOnly={status === "sending"} {...fieldFeedback("name")} /></label>
+            <label>Email<input required name="email" type="email" autoComplete="email" maxLength={contactLimits.email} placeholder="you@company.com" readOnly={status === "sending"} {...fieldFeedback("email")} /></label>
+            <label>Project type<input required name="subject" maxLength={contactLimits.subject} placeholder="Shopify store, custom website…" readOnly={status === "sending"} {...fieldFeedback("subject")} /></label>
+            <label>Project details<textarea required name="message" rows={4} maxLength={contactLimits.message} placeholder="Tell me what you’d like to build." readOnly={status === "sending"} {...fieldFeedback("message")} /></label>
+            <div hidden><input type="checkbox" name="botcheck" autoComplete="off" tabIndex={-1} /></div>
+            <div className={status === "sent" ? "form-feedback form-success" : "contact-announcement"} role="status">
+              {status === "sent" && <><Check size={18} aria-hidden="true" /> Thanks. Your inquiry was sent.</>}
+              {status === "sending" && "Sending your inquiry."}
+            </div>
+            <div id="contact-form-error" className={status === "error" ? "form-feedback form-error" : "contact-announcement"} role="alert">
+              {status === "error" && <>{formState.message}{!invalidField && <> or <a href={contact.email.link.href}>email me directly</a>.</>}</>}
+            </div>
+            <button className="portfolio-button" type="submit" disabled={status === "sending"}>{status === "sending" ? "Sending..." : "Send inquiry"} <ArrowUpRight size={18} aria-hidden="true" /></button>
           </form>
         </div>
       </dialog>
